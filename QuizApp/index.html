@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PPT 1 • Pro Quiz con Retroalimentación</title>
+    <title>Portal de Requerimientos II</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
             z-index: 100;
         }
 
-        .title-brand { font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+        .title-brand { font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; }
         .theme-btn { width: 36px; height: 20px; background: var(--border-color); border-radius: 10px; position: relative; cursor: pointer; }
         .theme-btn::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: 0.3s; }
         [data-theme="dark"] .theme-btn { background: var(--accent-color); }
@@ -54,90 +54,83 @@
 
         .container-card {
             width: 100%;
-            max-width: 580px;
+            max-width: 650px;
             background: var(--card-bg);
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
             border: 1px solid var(--border-color);
             border-radius: 28px;
-            padding: 1.2rem;
+            padding: 1.5rem;
             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            gap: 1rem;
             max-height: 96vh;
+            overflow: hidden;
         }
 
-        .view { display: none; width: 100%; flex-direction: column; gap: 0.8rem; }
+        .view { display: none; width: 100%; flex-direction: column; gap: 1rem; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* MODULE GRID */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .module-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            padding: 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .module-btn:hover { border-color: var(--accent-color); background: rgba(0, 113, 227, 0.05); transform: translateY(-4px); }
+        .module-num { font-size: 0.7rem; font-weight: 800; color: var(--accent-color); }
+        .module-name { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+        .module-status { font-size: 0.6rem; color: var(--secondary-text); font-weight: 600; }
 
         /* VIDEO */
-        .video-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; }
+        .video-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 18px; overflow: hidden; }
         video { width: 100%; height: 100%; }
 
-        /* DASHBOARD STATS */
+        /* NAV BUTTONS */
+        .nav-header { display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: none; border: none; color: var(--accent-color); font-weight: 700; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; }
+
+        /* DASHBOARD */
         .stats-dashboard { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .stat-item { background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 6px; text-align: center; }
+        .stat-item { background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 6px; text-align: center; }
         .stat-val { font-weight: 800; font-size: 0.9rem; display: block; }
         .stat-lab { font-size: 0.5rem; color: var(--secondary-text); text-transform: uppercase; font-weight: 700; }
 
-        .progress-bar-wrap { width: 100%; height: 3px; background: var(--border-color); border-radius: 2px; overflow: hidden; display: none; }
+        .progress-bar-wrap { width: 100%; height: 4px; background: var(--border-color); border-radius: 2px; overflow: hidden; display: none; }
         .progress-fill { height: 100%; background: var(--accent-color); width: 0%; transition: width 0.4s ease; }
 
-        .question-text { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.4px; }
-        
+        .question-text { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
         .options-list { display: grid; gap: 6px; }
-        .option-item {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border-color);
-            padding: 0.7rem 1rem;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-        .option-item:hover { background: rgba(0, 113, 227, 0.05); border-color: var(--accent-color); }
-        .option-item.correct { background: var(--correct-bg) !important; color: white !important; border-color: var(--correct-bg); }
-        .option-item.wrong { background: var(--wrong-bg) !important; color: white !important; border-color: var(--wrong-bg); }
+        .option-item { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 0.75rem 1rem; border-radius: 12px; cursor: pointer; transition: 0.2s; font-size: 0.85rem; font-weight: 600; }
+        .option-item.correct { background: var(--correct-bg) !important; color: white !important; }
+        .option-item.wrong { background: var(--wrong-bg) !important; color: white !important; }
 
-        /* REASONING BOX */
-        .reason-box {
-            display: none;
-            background: var(--info-bg);
-            border: 1px solid var(--accent-color);
-            padding: 0.8rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            line-height: 1.3;
-            animation: fadeIn 0.4s ease;
-        }
-        .reason-title { font-weight: 800; color: var(--accent-color); margin-bottom: 2px; text-transform: uppercase; font-size: 0.65rem; }
+        .reason-box { display: none; background: var(--info-bg); border: 1px solid var(--accent-color); padding: 0.8rem; border-radius: 12px; font-size: 0.75rem; }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-        .action-btn {
-            background: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.9rem;
-            align-self: center;
-        }
-
-        .footer-nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 0.6rem; border-top: 1px solid var(--border-color); }
-        #q-counter { font-size: 0.7rem; font-weight: 700; color: var(--secondary-text); }
-
+        .action-btn { background: var(--accent-color); color: white; border: none; padding: 0.8rem 1.8rem; border-radius: 14px; font-weight: 700; cursor: pointer; font-size: 0.9rem; align-self: center; }
+        .footer-nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 0.8rem; border-top: 1px solid var(--border-color); }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="title-brand">
-            <span style="background: var(--text-color); color: var(--bg-color); padding: 1px 6px; border-radius: 4px; font-size: 0.55rem;">MODULO 1</span>
-            Retroalimentación Técnica
+        <div class="title-brand" onclick="goHome()">
+            <span style="background: var(--accent-color); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.55rem;">FIIS UNI</span>
+            Ingeniería de Requerimientos II
         </div>
         <div class="theme-btn" id="theme-toggle"></div>
     </header>
@@ -145,19 +138,58 @@
     <main>
         <div class="container-card" id="main-card">
             
-            <div class="view" id="welcome-view" style="display: flex; text-align: center; gap: 1rem;">
-                <h1 style="font-size: 2rem; font-weight: 850;">Estudio con Razón</h1>
-                <p style="color: var(--secondary-text); font-size: 0.9rem;">Resuelve las 50 preguntas y conoce el porqué de cada respuesta correcta.</p>
-                <button class="action-btn" onclick="showVideo()">Ver Sesión</button>
+            <!-- HOME VIEW -->
+            <div class="view" id="home-view" style="display: flex;">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <h1 style="font-size: 2.2rem; font-weight: 850; letter-spacing: -1.2px;">Portal de Estudio</h1>
+                    <p style="color: var(--secondary-text); font-size: 0.95rem;">Selecciona un módulo para comenzar tu preparación.</p>
+                </div>
+                <div class="module-grid">
+                    <div class="module-btn" onclick="openModule(1)">
+                        <span class="module-num">MÓDULO 1</span>
+                        <span class="module-name">Ciclo de Vida del Software</span>
+                        <span class="module-status" style="color: var(--correct-bg)">● Disponible</span>
+                    </div>
+                    <div class="module-btn" onclick="openModule(2)">
+                        <span class="module-num">MÓDULO 2</span>
+                        <span class="module-name">Gestión Formal de Req.</span>
+                        <span class="module-status">● Próximamente</span>
+                    </div>
+                    <div class="module-btn" onclick="openModule(3)">
+                        <span class="module-num">MÓDULO 3</span>
+                        <span class="module-name">Control de Cambios</span>
+                        <span class="module-status">● Próximamente</span>
+                    </div>
+                    <div class="module-btn" onclick="openModule(4)">
+                        <span class="module-num">MÓDULO 4</span>
+                        <span class="module-name">Trazabilidad Avanzada</span>
+                        <span class="module-status">● Próximamente</span>
+                    </div>
+                    <div class="module-btn" style="grid-column: span 2;" onclick="openModule(5)">
+                        <span class="module-num">MÓDULO 5</span>
+                        <span class="module-name">Análisis de Impacto en Proyectos</span>
+                        <span class="module-status">● Próximamente</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="view" id="video-view" style="gap: 0.6rem;">
+            <!-- MODULE INTRO / VIDEO -->
+            <div class="view" id="video-view">
+                <div class="nav-header">
+                    <button class="back-btn" onclick="goHome()">← Volver al Menú</button>
+                    <span id="module-title-view" style="font-weight: 800; font-size: 0.7rem; color: var(--secondary-text);">MODULO 1</span>
+                </div>
                 <div class="video-container">
                     <video id="ppt-video" controls><source src="../ppt1VIDEO.mp4" type="video/mp4"></video>
                 </div>
-                <button class="action-btn" onclick="startQuiz()">Iniciar Examen</button>
+                <div style="text-align: center;">
+                    <h2 id="module-desc" style="font-size: 1.1rem; margin-bottom: 5px;">Requerimientos en el Ciclo de Vida</h2>
+                    <p style="color: var(--secondary-text); font-size: 0.8rem; margin-bottom: 15px;">Mira la sesión completa antes de iniciar el test.</p>
+                    <button class="action-btn" onclick="startQuiz()">Iniciar Evaluación Técnica</button>
+                </div>
             </div>
 
+            <!-- QUIZ DASHBOARD -->
             <div class="stats-dashboard" id="stats-bar">
                 <div class="stat-item"><span class="stat-val" id="stat-correct" style="color: var(--correct-bg)">0</span><span class="stat-lab">Aciertos</span></div>
                 <div class="stat-item"><span class="stat-val" id="stat-wrong" style="color: var(--wrong-bg)">0</span><span class="stat-lab">Errores</span></div>
@@ -165,27 +197,36 @@
             </div>
             <div class="progress-bar-wrap" id="pb-wrap"><div class="progress-fill" id="progress-fill"></div></div>
 
+            <!-- QUIZ VIEW -->
             <div class="view" id="quiz-view">
-                <div style="font-size: 0.55rem; font-weight: 800; color: var(--accent-color);" id="diff-label">DIFICULTAD</div>
-                <div class="question-text" id="q-text">Pregunta técnica</div>
-                
-                <div class="options-list" id="options-box"></div>
-
-                <div class="reason-box" id="reason-box">
-                    <div class="reason-title">RAZÓN TÉCNICA</div>
-                    <div id="reason-text">Explicación aquí.</div>
+                <div class="nav-header">
+                    <button class="back-btn" onclick="openModule(1)">← Volver al Video</button>
+                    <span id="diff-label" style="font-weight: 800; font-size: 0.6rem; color: var(--accent-color);">FÁCIL</span>
                 </div>
-
+                <div class="question-text" id="q-text">Pregunta...</div>
+                <div class="options-list" id="options-box"></div>
+                <div class="reason-box" id="reason-box">
+                    <div style="font-weight: 800; color: var(--accent-color); font-size: 0.6rem; margin-bottom: 2px;">POR QUÉ:</div>
+                    <div id="reason-text">Explicación.</div>
+                </div>
                 <div class="footer-nav">
-                    <span id="q-counter">1 de 50</span>
+                    <span id="q-counter" style="font-size: 0.7rem; font-weight: 700; color: var(--secondary-text);">1 de 50</span>
                     <button class="action-btn" id="next-btn" style="visibility: hidden;" onclick="nextStep()">Siguiente</button>
                 </div>
             </div>
 
+            <!-- RESULTS -->
             <div class="view" id="result-view" style="text-align: center;">
-                <h1 style="font-size: 1.8rem;">¡Examen Finalizado!</h1>
-                <div style="font-size: 4rem; font-weight: 900; color: var(--accent-color);" id="final-pct">0%</div>
-                <button class="action-btn" onclick="location.reload()">Reiniciar</button>
+                <h1 style="font-size: 2rem;">¡Completado!</h1>
+                <div style="font-size: 4.5rem; font-weight: 900; color: var(--accent-color);" id="final-pct">0%</div>
+                <button class="action-btn" onclick="goHome()">Ir al Inicio</button>
+            </div>
+
+            <!-- COMING SOON -->
+            <div class="view" id="soon-view" style="text-align: center; gap: 1.5rem; justify-content: center; height: 100%;">
+                <h1 style="font-size: 2.5rem;">🚧 Próximamente</h1>
+                <p style="color: var(--secondary-text);">Estamos procesando el material de este PDF para generar sus preguntas técnicas.</p>
+                <button class="action-btn" onclick="goHome()">Volver</button>
             </div>
 
         </div>
@@ -241,7 +282,7 @@
             { q: "¿Por qué el modelo Cascada Pura funciona bien con personal inexperto?", a: ["Es divertido", "Proceso altamente estructurado y predecible", "No usa PC", "Es rápido", "No hay jefes"], c: 1, d: "hard", e: "La estructura rígida y los pasos predefinidos guían al personal que no sabe cómo organizar un desarrollo complejo." },
             { q: "¿Qué es el 'Análisis de Riesgos' (AR) en el modelo Espiral?", a: ["Jugar poker", "Identificar y resolver incertidumbres en cada iteración", "Contar dinero", "Borrar código", "Hacer tests"], c: 1, d: "hard", e: "Es la actividad central que busca mitigar los problemas antes de pasar al desarrollo de cada miniproyecto." },
             { q: "¿Qué vincula a QA con los casos de prueba según la PPT?", a: ["El azar", "Los requerimientos (como base de verificación)", "El manual", "El programador", "La fecha"], c: 1, d: "hard", e: "Los requerimientos son el documento contractual sobre el cual QA diseña qué y cómo se va a probar el sistema." },
-            { q: "Si no hay buenos requisitos en QA, el producto será:", a: ["Barato", "Incompleto, con errores no detectados y defectuoso", "Perfecto", "Rápido", "Documentado"], c: 1, d: "hard", e: "La falta de requisitos claros impide que QA detecte desviaciones, resultando en un producto final de baja calidad." },
+            { q: "Si no hay buenos requisitos en QA, el producto será:", a: ["Barato", "Incompleto, with errores no detectados y defectuoso", "Perfecto", "Rápido", "Documentado"], c: 1, d: "hard", e: "La falta de requisitos claros impide que QA detecte desviaciones, resultando en un producto final de baja calidad." },
             { q: "¿Cuál es el impacto de un cambio de 'Tarjeta' a 'Yape' en gestión?", a: ["Ninguno", "Actualización de requisitos y evaluación de impacto", "Borrar todo", "Reiniciar servidor", "Pagar multa"], c: 1, d: "hard", e: "Implica que la gestión debe actualizar los documentos y analizar cómo este cambio afecta al resto del sistema." }
         ];
 
@@ -251,18 +292,34 @@
             dark = !dark; document.body.setAttribute('data-theme', dark ? 'dark' : 'light');
         };
 
-        function showVideo() {
-            document.getElementById('welcome-view').style.display = 'none';
-            document.getElementById('video-view').style.display = 'flex';
+        function goHome() {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            document.getElementById('home-view').style.display = 'flex';
+            document.getElementById('stats-bar').style.display = 'none';
+            document.getElementById('pb-wrap').style.display = 'none';
+            document.getElementById('main-card').style.maxWidth = '650px';
+        }
+
+        function openModule(n) {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            if (n === 1) {
+                document.getElementById('video-view').style.display = 'flex';
+                document.getElementById('main-card').style.maxWidth = '750px';
+                document.getElementById('module-title-view').innerText = `MODULO ${n}`;
+            } else {
+                document.getElementById('soon-view').style.display = 'flex';
+            }
         }
 
         function startQuiz() {
             document.getElementById('ppt-video').pause();
-            document.getElementById('video-view').style.display = 'none';
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            document.getElementById('quiz-view').style.display = 'flex';
             document.getElementById('stats-bar').style.display = 'grid';
             document.getElementById('pb-wrap').style.display = 'block';
-            document.getElementById('quiz-view').style.display = 'flex';
-            render();
+            document.getElementById('main-card').style.maxWidth = '600px';
+            curr = 0; goods = 0; bads = 0;
+            updateStats(); render();
         }
 
         function render() {
@@ -281,25 +338,24 @@
                     if (answered) return; answered = true;
                     if (i === q.c) { d.classList.add('correct'); goods++; }
                     else { d.classList.add('wrong'); document.querySelectorAll('.option-item')[q.c].classList.add('correct'); bads++; }
-                    
-                    // Show reasoning
                     document.getElementById('reason-text').innerText = q.e;
                     document.getElementById('reason-box').style.display = 'block';
-                    
-                    document.getElementById('stat-correct').innerText = goods;
-                    document.getElementById('stat-wrong').innerText = bads;
-                    document.getElementById('stat-pct').innerText = Math.round(goods / (goods + bads || 1) * 100) + '%';
+                    updateStats();
                     document.getElementById('next-btn').style.visibility = 'visible';
                 };
                 box.appendChild(d);
             });
         }
 
+        function updateStats() {
+            document.getElementById('stat-correct').innerText = goods;
+            document.getElementById('stat-wrong').innerText = bads;
+            document.getElementById('stat-pct').innerText = Math.round(goods / (goods + bads || 1) * 100) + '%';
+        }
+
         function nextStep() {
             curr++; if (curr < questions.length) render(); else {
-                document.getElementById('quiz-view').style.display = 'none';
-                document.getElementById('stats-bar').style.display = 'none';
-                document.getElementById('pb-wrap').style.display = 'none';
+                document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
                 document.getElementById('result-view').style.display = 'flex';
                 document.getElementById('final-pct').innerText = Math.round(goods / questions.length * 100) + '%';
             }
