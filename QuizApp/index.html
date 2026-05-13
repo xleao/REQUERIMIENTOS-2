@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Portal de Requerimientos II</title>
+    <title>Portal de Requerimientos II • FIIS UNI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -73,12 +73,7 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* MODULE GRID */
-        .module-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-top: 10px;
-        }
+        .module-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
         .module-btn {
             background: rgba(255,255,255,0.05);
             border: 1px solid var(--border-color);
@@ -94,19 +89,18 @@
         .module-btn:hover { border-color: var(--accent-color); background: rgba(0, 113, 227, 0.05); transform: translateY(-4px); }
         .module-num { font-size: 0.7rem; font-weight: 800; color: var(--accent-color); }
         .module-name { font-size: 1rem; font-weight: 700; line-height: 1.2; }
-        .module-status { font-size: 0.6rem; color: var(--secondary-text); font-weight: 600; }
+        .module-status { font-size: 0.6rem; font-weight: 600; }
 
         /* VIDEO */
         .video-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 18px; overflow: hidden; }
         video { width: 100%; height: 100%; }
 
-        /* NAV BUTTONS */
         .nav-header { display: flex; justify-content: space-between; align-items: center; }
-        .back-btn { background: none; border: none; color: var(--accent-color); font-weight: 700; cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; }
+        .back-btn { background: none; border: none; color: var(--accent-color); font-weight: 700; cursor: pointer; font-size: 0.8rem; }
 
         /* DASHBOARD */
         .stats-dashboard { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .stat-item { background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 6px; text-align: center; }
+        .stat-item { background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 6px; text-align: center; }
         .stat-val { font-weight: 800; font-size: 0.9rem; display: block; }
         .stat-lab { font-size: 0.5rem; color: var(--secondary-text); text-transform: uppercase; font-weight: 700; }
 
@@ -153,7 +147,7 @@
                     <div class="module-btn" onclick="openModule(2)">
                         <span class="module-num">MÓDULO 2</span>
                         <span class="module-name">Gestión Formal de Req.</span>
-                        <span class="module-status">● Próximamente</span>
+                        <span class="module-status" style="color: var(--correct-bg)">● Disponible</span>
                     </div>
                     <div class="module-btn" onclick="openModule(3)">
                         <span class="module-num">MÓDULO 3</span>
@@ -173,17 +167,17 @@
                 </div>
             </div>
 
-            <!-- MODULE INTRO / VIDEO -->
+            <!-- VIDEO VIEW -->
             <div class="view" id="video-view">
                 <div class="nav-header">
                     <button class="back-btn" onclick="goHome()">← Volver al Menú</button>
                     <span id="module-title-view" style="font-weight: 800; font-size: 0.7rem; color: var(--secondary-text);">MODULO 1</span>
                 </div>
                 <div class="video-container">
-                    <video id="ppt-video" controls><source src="../ppt1VIDEO.mp4" type="video/mp4"></video>
+                    <video id="ppt-video" controls><source id="video-src" src="" type="video/mp4"></video>
                 </div>
                 <div style="text-align: center;">
-                    <h2 id="module-desc" style="font-size: 1.1rem; margin-bottom: 5px;">Requerimientos en el Ciclo de Vida</h2>
+                    <h2 id="module-desc" style="font-size: 1.1rem; margin-bottom: 5px;">Módulo</h2>
                     <p style="color: var(--secondary-text); font-size: 0.8rem; margin-bottom: 15px;">Mira la sesión completa antes de iniciar el test.</p>
                     <button class="action-btn" onclick="startQuiz()">Iniciar Evaluación Técnica</button>
                 </div>
@@ -200,7 +194,7 @@
             <!-- QUIZ VIEW -->
             <div class="view" id="quiz-view">
                 <div class="nav-header">
-                    <button class="back-btn" onclick="openModule(1)">← Volver al Video</button>
+                    <button class="back-btn" id="back-to-video">← Volver al Video</button>
                     <span id="diff-label" style="font-weight: 800; font-size: 0.6rem; color: var(--accent-color);">FÁCIL</span>
                 </div>
                 <div class="question-text" id="q-text">Pregunta...</div>
@@ -225,7 +219,7 @@
             <!-- COMING SOON -->
             <div class="view" id="soon-view" style="text-align: center; gap: 1.5rem; justify-content: center; height: 100%;">
                 <h1 style="font-size: 2.5rem;">🚧 Próximamente</h1>
-                <p style="color: var(--secondary-text);">Estamos procesando el material de este PDF para generar sus preguntas técnicas.</p>
+                <p style="color: var(--secondary-text);">Estamos procesando el material de este PDF.</p>
                 <button class="action-btn" onclick="goHome()">Volver</button>
             </div>
 
@@ -233,59 +227,127 @@
     </main>
 
     <script>
-        const questions = [
-            { q: "¿Cuál es la verdadera definición de RAD (Desarrollo Rápido)?", a: ["Usar herramientas CASE", "Desarrollar software a velocidad superior a la actual", "Programar sin documentación", "Hacer prototipos visuales", "Usar frameworks modernos"], c: 1, d: "easy", e: "La PPT define RAD netamente como la capacidad de desarrollar software a una velocidad superior a la alcanzada en el momento actual." },
-            { q: "¿Qué busca establecer un modelo de ciclo de vida?", a: ["El costo de las licencias", "Un orden en las actividades de desarrollo", "El número de programadores", "El lenguaje de programación", "La base de datos"], c: 1, d: "easy", e: "Su función principal es establecer un orden en que se especifican las diferentes actividades del desarrollo." },
-            { q: "¿Qué dimensión NO pertenece a las 4 del Desarrollo Rápido?", a: ["Personas", "Proceso", "Tecnología", "Producto", "Presupuesto"], c: 4, d: "easy", e: "Las 4 dimensiones oficiales citadas son: Personas, Producto, Proceso y Tecnología." },
-            { q: "¿Qué modelo se basa en un proceso ordenado de pasos secuenciales?", a: ["Espiral", "Cascada Pura", "Sashimi", "Code and Fix", "Scrum"], c: 1, d: "easy", e: "En el modelo en Cascada, el proceso avanza a través de un flujo ordenado y secuencial de pasos definidos." },
-            { q: "¿Qué caracteriza al modelo Codificar y Corregir (Code & Fix)?", a: ["Alta gestión", "Falta de planificación y documentación", "Uso de espirales", "Mucho testing", "Validación formal"], c: 1, d: "easy", e: "Este modelo no conlleva gestión, planificación ni control de calidad; se pasa directamente a la codificación pura." },
-            { q: "¿Cuál es la función principal de la Ingeniería de Requerimientos?", a: ["Arreglar código", "Definir lo que el sistema debe hacer", "Comprar hardware", "Gestionar redes", "Hacer marketing"], c: 1, d: "easy", e: "La IR define lo que se construye, guiando la evolución y asegurando la calidad del sistema." },
-            { q: "¿Cuál es el predecesor de todos los modelos de ciclo de vida?", a: ["Espiral", "Cascada", "V-Model", "Prototipado", "Kanban"], c: 1, d: "easy", e: "El modelo en Cascada es el predecesor de todos los modelos actuales y sirve de base para los más efectivos." },
-            { q: "¿En qué etapa es más barato localizar y corregir errores?", a: ["Pruebas", "Mantenimiento", "Primeras etapas (Análisis)", "Producción", "Cierre"], c: 2, d: "easy", e: "Detectar errores en las etapas iniciales (Análisis/Requerimientos) minimiza drásticamente los costos de corrección." },
-            { q: "¿Qué es COTS en el contexto de software?", a: ["Software a medida", "Software comercial existente", "Código libre", "Sistema de testing", "Manual de usuario"], c: 1, d: "easy", e: "COTS (Commercial Off-The-Shelf) se refiere al software comercial disponible de forma inmediata en el mercado." },
-            { q: "¿Qué significa la 'Elicitación' en requerimientos?", a: ["Borrar requisitos", "Obtener necesidades del cliente", "Escribir código", "Hacer backups", "Firmar el contrato"], c: 1, d: "easy", e: "Es la fase de obtención y descubrimiento de las necesidades y expectativas de los stakeholders." },
-            { q: "¿Qué busca la 'Validación' de requerimientos?", a: ["Verificar con stakeholders", "Instalar el sistema", "Comprar licencias", "Arreglar bugs", "Diseñar la UI"], c: 0, d: "easy", e: "Consiste en la verificación final de los requisitos con los stakeholders para asegurar que cumplen con sus necesidades." },
-            { q: "¿Qué relación tiene QA con los requerimientos?", a: ["Ninguna", "Los requisitos son la base de los casos de prueba", "QA borra requisitos", "QA solo mira el código", "QA es posterior al fin"], c: 1, d: "easy", e: "Los requisitos sirven para definir los casos de prueba y los criterios de aceptación que QA verificará." },
-            { q: "¿Cuál es el núcleo del Prototipado Evolutivo?", a: ["La base de datos", "La interface con el usuario", "El servidor", "La red local", "El manual impreso"], c: 1, d: "easy", e: "Se enfoca inicialmente en los aspectos más visibles del sistema, principalmente la interfaz de usuario." },
-            { q: "¿Qué se planifica en la 'Planificación del Ciclo de Vida'?", a: ["El salario", "El orden y relación de actividades", "Las marcas de PCs", "El color del logo", "Las vacaciones"], c: 1, d: "easy", e: "Determina cómo se estructuran y en qué orden se ejecutan las actividades del proyecto." },
-            { q: "¿Qué significa que el modelo Cascada Pura no es flexible?", a: ["Que es barato", "Dificultad para volver atrás o cambiar requisitos", "Que usa poco personal", "Que es solo para Linux", "Que no usa internet"], c: 1, d: "easy", e: "Su mayor problema es no permitir flexibilidad ante cambios; la vuelta atrás es muy riesgosa y costosa." },
-            { q: "¿Cuál es la ventaja fundamental del modelo Espiral?", a: ["Costo cero", "Orientación a riesgos", "No usa análisis", "Sin prototipos", "Rapidez máxima"], c: 1, d: "inter", e: "Es un modelo orientado a riesgos que divide el proyecto en miniproyectos para controlar incertidumbres." },
-            { q: "¿Qué caracteriza al modelo Sashimi?", a: ["Fases estrictas", "Fases solapadas entre sí", "Sin diseño", "Solo codificación", "Fases inversas"], c: 1, d: "inter", e: "Procede del desarrollo de hardware japonés y se basa en que las fases de desarrollo se solapan para ganar velocidad." },
-            { q: "¿Cuál es el principal riesgo del modelo Code and Fix?", a: ["Mucha gestión", "No ofrece garantía y es peligroso para proyectos grandes", "Es muy documentado", "Usa muchos estándares", "Demasiado testing"], c: 1, d: "inter", e: "Al carecer de gestión, no garantiza la calidad ni el cumplimiento de objetivos en proyectos de mediana/gran escala." },
-            { q: "¿Qué permite la Entrega por Etapas?", a: ["Cambiar todo", "Proporcionar funcionalidad útil antes del 100%", "No planificar", "Saltar el análisis", "Usar solo C++"], c: 1, d: "inter", e: "Permite entregar subproductos con funcionalidad tangible al cliente antes de finalizar todo el proyecto." },
-            { q: "¿En qué se diferencia el Prototipado Evolutivo de la Entrega Evolutiva?", a: ["Son iguales", "La entrega evolutiva enfatiza el núcleo del sistema", "El prototipado es más lento", "La entrega no usa feedback", "El prototipado no usa UI"], c: 1, d: "inter", e: "Mientras el prototipado se centra en la UI, la entrega evolutiva pone énfasis en el núcleo funcional del sistema." },
-            { q: "¿Qué permite el modelo Cascada con Subproyectos?", a: ["Un solo flujo", "Varios flujos de implementación paralelos", "No hacer diseño", "Sin requerimientos", "Costo fijo"], c: 1, d: "inter", e: "Permite iniciar el diseño detallado e implementación de módulos claros sin esperar a terminar todo el diseño global." },
-            { q: "¿Qué es un preámbulo de reducción de riesgos?", a: ["Un seguro", "Introducir un espiral de análisis antes de etapas críticas", "Borrar el plan", "Ignorar al cliente", "Hacer solo código"], c: 1, d: "inter", e: "Es una técnica para mejorar la seguridad del desarrollo introduciendo fases de análisis previas en etapas inciertas." },
-            { q: "¿Qué busca la Gestión de Requerimientos?", a: ["Borrar requisitos", "Controlar cambios y mantener trazabilidad", "Programar más rápido", "Hacer la base de datos", "Vender el software"], c: 1, d: "inter", e: "Su fin es mantener los requisitos actualizados, consistentes y con trazabilidad durante todo el ciclo de vida." },
-            { q: "¿Qué sucede en el modelo Diseño por Planificación si se agota el tiempo?", a: ["Se pide prórroga", "Se entrega lo completado por prioridad", "Se cancela", "Se reinicia", "Se despide al equipo"], c: 1, d: "inter", e: "El sistema prioriza las etapas; si el plazo se agota, se entrega lo que se llegó a completar según su importancia." },
-            { q: "¿Por qué el tiempo de desarrollo a veces 'ciega' a los responsables?", a: ["Por eficiencia", "Ignoran consideraciones como calidad y mantenimiento", "Porque es divertido", "Por falta de dinero", "Por usar Python"], c: 1, d: "inter", e: "La urgencia por entregar hace que se pierda de vista la calidad, el rendimiento y la mantenibilidad futura." },
-            { q: "¿Qué afirma Roger Sherman sobre los proyectos de software?", a: ["Plan 100% vital", "Conseguir lo máximo en tiempo y recursos disponibles", "Cero errores", "Sin presupuesto", "Solo Java"], c: 1, d: "inter", e: "Microsoft sostiene que a menudo el objetivo es maximizar el valor dentro de los límites de tiempo y recursos." },
-            { q: "¿Qué desventaja tiene el modelo Espiral?", a: ["Es simple", "Es complicado y costoso", "No usa análisis", "Sin riesgos", "Muy rápido"], c: 1, d: "inter", e: "Su complejidad de gestión y el costo asociado lo hacen un modelo difícil de implementar correctamente." },
-            { q: "¿Qué modelo es el punto de partida de las Cascadas Modificadas?", a: ["Espiral", "Cascada Pura", "Code & Fix", "COTS", "Ágil"], c: 1, d: "inter", e: "Todas las cascadas modificadas son variantes que buscan corregir los inconvenientes de la Cascada Pura inicial." },
-            { q: "¿Qué implica la 'Trazabilidad' en requerimientos?", a: ["Borrar rastro", "Vínculo entre requisitos, diseño y pruebas", "Dibujar trazos", "Firmar documentos", "Mover archivos"], c: 1, d: "inter", e: "Es la capacidad de rastrear un requerimiento desde su origen hasta su implementación y pruebas correspondientes." },
-            { q: "¿Qué sucede si no hay una selección eficaz del modelo de ciclo de vida?", a: ["Éxito total", "Ineficiencia constante y trabajo repetitivo", "Menos costo", "Más velocidad", "Sin bugs"], c: 1, d: "inter", e: "Una mala elección genera retrabajo, lentitud, inconsistencia y frustración en el equipo de desarrollo." },
-            { q: "¿Qué busca el Prototipado Evolutivo respecto al cliente?", a: ["Alejarlo", "Realimentación basada en el progreso visible", "Venderle más", "No dejarle ver nada", "Cobrarle por hora"], c: 1, d: "inter", e: "Busca que el cliente vea progreso real y brinde feedback para refinar el sistema hasta que sea aceptable." },
-            { q: "¿Qué caracteriza a la dimensión 'Tecnología' en RAD?", a: ["Las personas", "Herramientas que permiten velocidad", "El local físico", "El plan de marketing", "El presupuesto total"], c: 1, d: "inter", e: "Se refiere al uso de herramientas (como CASE o frameworks) que facilitan el desarrollo acelerado." },
-            { q: "¿Cuál es el riesgo de 'nadar contra corriente' en Cascada?", a: ["Llegar rápido", "El esfuerzo por volver atrás puede ser fatal para el proyecto", "Ganar más dinero", "Mejorar el código", "Hacer ejercicio"], c: 1, d: "inter", e: "Intentar cambiar requisitos en etapas avanzadas de cascada requiere un esfuerzo que puede agotar los recursos del proyecto." },
-            { q: "¿Qué es el 'paliativo' en el uso de COTS?", a: ["Medicina", "Sirve mientras se desarrolla el software propio", "Un error", "Software libre", "Un bug"], c: 1, d: "inter", e: "El software comercial puede usarse temporalmente para cubrir la necesidad mientras se construye la solución a medida." },
-            { q: "¿Qué destaca la conclusión sobre la Ingeniería de Requerimientos?", a: ["Es opcional", "Guía la evolución y asegura calidad", "Solo sirve al inicio", "Es cara", "No usa QA"], c: 1, d: "inter", e: "La IR no solo define, sino que es el eje que asegura la calidad y guía el desarrollo durante todo el ciclo." },
-            { q: "En el modelo Espiral, ¿qué sucede si los costos suben?", a: ["Los riesgos suben", "Los riesgos disminuyen", "Se cancela", "Se ignora", "Se duplica el tiempo"], c: 1, d: "hard", e: "Una característica clave del espiral es que a mayor inversión de tiempo/dinero, menor es la incertidumbre y el riesgo." },
-            { q: "¿Por qué el modelo Code & Fix NO tiene cabida en un proyecto RAD profesional?", a: ["Porque es lento", "No ofrece gestión ni garantía de calidad", "Es muy caro", "Usa muchas herramientas", "Es muy complejo"], c: 1, d: "hard", e: "RAD profesional exige planificación y control; Code & Fix es solo codificación sin orden ni aseguramiento de calidad." },
-            { q: "¿Cuál es el principal inconveniente del Prototipado Evolutivo?", a: ["Es feo", "Imposibilidad de conocer el plazo final al inicio", "Sin UI", "Demasiada gestión", "Mucha gente"], c: 1, d: "hard", e: "Es difícil predecir cuántas iteraciones tomará llegar a un producto que el cliente considere aceptable." },
-            { q: "¿Qué diferencia clave hay entre Cascada con Subproyectos y Cascada Pura?", a: ["Ninguna", "Implementación paralela tras el diseño global", "Sin diseño", "Sin pruebas", "Solo 1 persona"], c: 1, d: "hard", e: "Permite que diferentes partes del sistema avancen en paralelo tras definir la arquitectura general." },
-            { q: "¿Qué documento o estándar se cita como base para la IR (2015)?", a: ["ISO 9000", "The BABOK v3.0", "IEEE 830", "SWEBOK", "CMMI"], c: 1, d: "hard", e: "El material referencia explícitamente a IIBA BABOK v3.0 como uno de los estándares actuales para la disciplina." },
-            { q: "¿Cómo se define la calidad según el responsable de producto en el ejemplo?", a: ["Código bonito", "Planificación y fecha de entrega predecible", "Sin bugs", "Muchos colores", "Bajo costo"], c: 1, d: "hard", e: "La calidad en este contexto se asocia con tener un proceso bajo control que permita cumplir con fechas predecibles." },
-            { q: "¿Qué sucede en el modelo Sashimi si el solapamiento es excesivo?", a: ["Más velocidad", "Confusión en responsabilidades y riesgos de diseño", "Menos costo", "Mejor código", "Éxito seguro"], c: 1, d: "hard" , e: "Un solapamiento mal gestionado genera confusión sobre qué se ha terminado y qué falta diseñar realmente."},
-            { q: "¿Qué requiere obligatoriamente la Entrega por Etapas?", a: ["Cero plan", "Planificación técnica y de gestión robusta", "Solo programadores", "Sin clientes", "Solo Linux"], c: 1, d: "hard", e: "Sin una planificación detallada de niveles técnicos y de gestión, el modelo de entrega incremental fallará." },
-            { q: "¿Qué diferencia a la Entrega Evolutiva del Prototipado Evolutivo?", a: ["El nombre", "El énfasis en el núcleo del sistema sobre la interfaz", "El costo", "La velocidad", "El lenguaje"], c: 1, d: "hard", e: "La entrega evolutiva se enfoca en que el núcleo sea sólido desde el inicio, no solo en la apariencia visual." },
-            { q: "¿Qué sucede con la funcionalidad ideal en el modelo COTS?", a: ["Se cumple 100%", "Se adapta a lo que las herramientas soportan", "Se ignora", "Se duplica", "Es gratis"], c: 1, d: "hard", e: "A menudo se debe sacrificar la 'funcionalidad ideal' para ajustarse a lo que la herramienta comercial permite hacer." },
-            { q: "¿Por qué el modelo Cascada Pura funciona bien con personal inexperto?", a: ["Es divertido", "Proceso altamente estructurado y predecible", "No usa PC", "Es rápido", "No hay jefes"], c: 1, d: "hard", e: "La estructura rígida y los pasos predefinidos guían al personal que no sabe cómo organizar un desarrollo complejo." },
-            { q: "¿Qué es el 'Análisis de Riesgos' (AR) en el modelo Espiral?", a: ["Jugar poker", "Identificar y resolver incertidumbres en cada iteración", "Contar dinero", "Borrar código", "Hacer tests"], c: 1, d: "hard", e: "Es la actividad central que busca mitigar los problemas antes de pasar al desarrollo de cada miniproyecto." },
-            { q: "¿Qué vincula a QA con los casos de prueba según la PPT?", a: ["El azar", "Los requerimientos (como base de verificación)", "El manual", "El programador", "La fecha"], c: 1, d: "hard", e: "Los requerimientos son el documento contractual sobre el cual QA diseña qué y cómo se va a probar el sistema." },
-            { q: "Si no hay buenos requisitos en QA, el producto será:", a: ["Barato", "Incompleto, with errores no detectados y defectuoso", "Perfecto", "Rápido", "Documentado"], c: 1, d: "hard", e: "La falta de requisitos claros impide que QA detecte desviaciones, resultando en un producto final de baja calidad." },
-            { q: "¿Cuál es el impacto de un cambio de 'Tarjeta' a 'Yape' en gestión?", a: ["Ninguno", "Actualización de requisitos y evaluación de impacto", "Borrar todo", "Reiniciar servidor", "Pagar multa"], c: 1, d: "hard", e: "Implica que la gestión debe actualizar los documentos y analizar cómo este cambio afecta al resto del sistema." }
-        ];
+        const moduleData = {
+            1: {
+                title: "Requerimientos en el Ciclo de Vida",
+                video: "../ppt1VIDEO.mp4",
+                questions: [
+                    { q: "¿Cuál es la verdadera definición de RAD (Desarrollo Rápido)?", a: ["Usar herramientas CASE", "Desarrollar software a velocidad superior a la actual", "Programar sin documentación", "Hacer prototipos visuales", "Usar frameworks modernos"], c: 1, d: "easy", e: "La PPT define RAD netamente como la capacidad de desarrollar software a una velocidad superior a la alcanzada en el momento actual." },
+                    { q: "¿Qué busca establecer un modelo de ciclo de vida?", a: ["El costo de las licencias", "Un orden en las actividades de desarrollo", "El número de programadores", "El lenguaje de programación", "La base de datos"], c: 1, d: "easy", e: "Su función principal es establecer un orden en que se especifican las diferentes actividades del desarrollo." },
+                    { q: "¿Qué dimensión NO pertenece a las 4 del Desarrollo Rápido?", a: ["Personas", "Proceso", "Tecnología", "Producto", "Presupuesto"], c: 4, d: "easy", e: "Las 4 dimensiones oficiales citadas son: Personas, Producto, Proceso y Tecnología." },
+                    { q: "¿Qué modelo se basa en un proceso ordenado de pasos secuenciales?", a: ["Espiral", "Cascada Pura", "Sashimi", "Code and Fix", "Scrum"], c: 1, d: "easy", e: "En el modelo en Cascada, el proceso avanza a través de un flujo ordenado y secuencial de pasos definidos." },
+                    { q: "¿Qué caracteriza al modelo Codificar y Corregir (Code & Fix)?", a: ["Alta gestión", "Falta de planificación y documentación", "Uso de espirales", "Mucho testing", "Validación formal"], c: 1, d: "easy", e: "Este modelo no conlleva gestión, planificación ni control de calidad; se pasa directamente a la codificación pura." },
+                    { q: "¿Cuál es la función principal de la Ingeniería de Requerimientos?", a: ["Arreglar código", "Definir lo que el sistema debe hacer", "Comprar hardware", "Gestionar redes", "Hacer marketing"], c: 1, d: "easy", e: "La IR define lo que se construye, guiando la evolución y asegurando la calidad del sistema." },
+                    { q: "¿Cuál es el predecesor de todos los modelos de ciclo de vida?", a: ["Espiral", "Cascada", "V-Model", "Prototipado", "Kanban"], c: 1, d: "easy", e: "El modelo en Cascada es el predecesor de todos los modelos actuales y sirve de base para los más efectivos." },
+                    { q: "¿En qué etapa es más barato localizar y corregir errores?", a: ["Pruebas", "Mantenimiento", "Primeras etapas (Análisis)", "Producción", "Cierre"], c: 2, d: "easy", e: "Detectar errores en las etapas iniciales (Análisis/Requerimientos) minimiza drásticamente los costos de corrección." },
+                    { q: "¿Qué es COTS en el contexto de software?", a: ["Software a medida", "Software comercial existente", "Código libre", "Sistema de testing", "Manual de usuario"], c: 1, d: "easy", e: "COTS (Commercial Off-The-Shelf) se refiere al software comercial disponible de forma inmediata en el mercado." },
+                    { q: "¿Qué significa la 'Elicitación' en requerimientos?", a: ["Borrar requisitos", "Obtener necesidades del cliente", "Escribir código", "Hacer backups", "Firmar el contrato"], c: 1, d: "easy", e: "Es la fase de obtención y descubrimiento de las necesidades y expectativas de los stakeholders." },
+                    { q: "¿Qué busca la 'Validación' de requerimientos?", a: ["Verificar con stakeholders", "Instalar el sistema", "Comprar licencias", "Arreglar bugs", "Diseñar la UI"], c: 0, d: "easy", e: "Consiste en la verificación final de los requisitos con los stakeholders para asegurar que cumplen con sus necesidades." },
+                    { q: "¿Qué relación tiene QA con los requerimientos?", a: ["Ninguna", "Los requisitos son la base de los casos de prueba", "QA borra requisitos", "QA solo mira el código", "QA es posterior al fin"], c: 1, d: "easy", e: "Los requisitos sirven para definir los casos de prueba y los criterios de aceptación que QA verificará." },
+                    { q: "¿Cuál es el núcleo del Prototipado Evolutivo?", a: ["La base de datos", "La interface con el usuario", "El servidor", "La red local", "El manual impreso"], c: 1, d: "easy", e: "Se enfoca inicialmente en los aspectos más visibles del sistema, principalmente la interfaz de usuario." },
+                    { q: "¿Qué se planifica en la 'Planificación del Ciclo de Vida'?", a: ["El salario", "El orden y relación de actividades", "Las marcas de PCs", "El color del logo", "Las vacaciones"], c: 1, d: "easy", e: "Determina cómo se estructuran y en qué orden se ejecutan las actividades del proyecto." },
+                    { q: "¿Qué significa que el modelo Cascada Pura no es flexible?", a: ["Que es barato", "Dificultad para volver atrás o cambiar requisitos", "Que usa poco personal", "Que es solo para Linux", "Que no usa internet"], c: 1, d: "easy", e: "Su mayor problema es no permitir flexibilidad ante cambios; la vuelta atrás es muy riesgosa y costosa." },
+                    { q: "¿Cuál es la ventaja fundamental del modelo Espiral?", a: ["Costo cero", "Orientación a riesgos", "No usa análisis", "Sin prototipos", "Rapidez máxima"], c: 1, d: "inter", e: "Es un modelo orientado a riesgos que divide el proyecto en miniproyectos para controlar incertidumbres." },
+                    { q: "¿Qué caracteriza al modelo Sashimi?", a: ["Fases estrictas", "Fases solapadas entre sí", "Sin diseño", "Solo codificación", "Fases inversas"], c: 1, d: "inter", e: "Procede del desarrollo de hardware japonés y se basa en que las fases de desarrollo se solapan para ganar velocidad." },
+                    { q: "¿Cuál es el principal riesgo del modelo Code and Fix?", a: ["Mucha gestión", "No ofrece garantía y es peligroso para proyectos grandes", "Es muy documentado", "Usa muchos estándares", "Demasiado testing"], c: 1, d: "inter", e: "Al carecer de gestión, no garantiza la calidad ni el cumplimiento de objetivos en proyectos de mediana/gran escala." },
+                    { q: "¿Qué permite la Entrega por Etapas?", a: ["Cambiar todo", "Proporcionar funcionalidad útil antes del 100%", "No planificar", "Saltar el análisis", "Usar solo C++"], c: 1, d: "inter", e: "Permite entregar subproductos con funcionalidad tangible al cliente antes de finalizar todo el proyecto." },
+                    { q: "¿En qué se diferencia el Prototipado Evolutivo de la Entrega Evolutiva?", a: ["Son iguales", "La entrega evolutiva enfatiza el núcleo del sistema", "El prototipado es más lento", "La entrega no usa feedback", "El prototipado no usa UI"], c: 1, d: "inter", e: "Mientras el prototipado se centra en la UI, la entrega evolutiva pone énfasis en el núcleo funcional del sistema." },
+                    { q: "¿Qué permite el modelo Cascada con Subproyectos?", a: ["Un solo flujo", "Varios flujos de implementación paralelos", "No hacer diseño", "Sin requerimientos", "Costo fijo"], c: 1, d: "inter", e: "Permite iniciar el diseño detallado e implementación de módulos claros sin esperar a terminar todo el diseño global." },
+                    { q: "¿Qué es un preámbulo de reducción de riesgos?", a: ["Un seguro", "Introducir un espiral de análisis antes de etapas críticas", "Borrar el plan", "Ignorar al cliente", "Hacer solo código"], c: 1, d: "inter", e: "Es una técnica para mejorar la seguridad del desarrollo introduciendo fases de análisis previas en etapas inciertas." },
+                    { q: "¿Qué busca la Gestión de Requerimientos?", a: ["Borrar requisitos", "Controlar cambios y mantener trazabilidad", "Programar más rápido", "Hacer la base de datos", "Vender el software"], c: 1, d: "inter", e: "Su fin es mantener los requisitos actualizados, consistentes y con trazabilidad durante todo el ciclo de vida." },
+                    { q: "¿Qué sucede en el modelo Diseño por Planificación si se agota el tiempo?", a: ["Se pide prórroga", "Se entrega lo completado por prioridad", "Se cancela", "Se reinicia", "Se despide al equipo"], c: 1, d: "inter", e: "El sistema prioriza las etapas; si el plazo se agota, se entrega lo que se llegó a completar según su importancia." },
+                    { q: "¿Por qué el tiempo de desarrollo a veces 'ciega' a los responsables?", a: ["Por eficiencia", "Ignoran consideraciones como calidad y mantenimiento", "Porque es divertido", "Por falta de dinero", "Por usar Python"], c: 1, d: "inter", e: "La urgencia por entregar hace que se pierda de vista la calidad, el rendimiento y la mantenibilidad futura." },
+                    { q: "¿Qué afirma Roger Sherman sobre los proyectos de software?", a: ["Plan 100% vital", "Conseguir lo máximo en tiempo y recursos disponibles", "Cero errores", "Sin presupuesto", "Solo Java"], c: 1, d: "inter", e: "Microsoft sostiene que a menudo el objetivo es maximizar el valor dentro de los límites de tiempo y recursos." },
+                    { q: "¿Qué desventaja tiene el modelo Espiral?", a: ["Es simple", "Es complicado y costoso", "No usa análisis", "Sin riesgos", "Muy rápido"], c: 1, d: "inter", e: "Su complejidad de gestión y el costo asociado lo hacen un modelo difícil de implementar correctamente." },
+                    { q: "¿Qué modelo es el punto de partida de las Cascadas Modificadas?", a: ["Espiral", "Cascada Pura", "Code & Fix", "COTS", "Ágil"], c: 1, d: "inter", e: "Todas las cascadas modificadas son variantes que buscan corregir los inconvenientes de la Cascada Pura inicial." },
+                    { q: "¿Qué implica la 'Trazabilidad' en requerimientos?", a: ["Borrar rastro", "Vínculo entre requisitos, diseño y pruebas", "Dibujar trazos", "Firmar documentos", "Mover archivos"], c: 1, d: "inter", e: "Es la capacidad de rastrear un requerimiento desde su origen hasta su implementación y pruebas correspondientes." },
+                    { q: "¿Qué sucede si no hay una selección eficaz del modelo de ciclo de vida?", a: ["Éxito total", "Ineficiencia constante y trabajo repetitivo", "Menos costo", "Más velocidad", "Sin bugs"], c: 1, d: "inter", e: "Una mala elección genera retrabajo, lentitud, inconsistencia y frustración en el equipo de desarrollo." },
+                    { q: "¿Qué busca el Prototipado Evolutivo respecto al cliente?", a: ["Alejarlo", "Realimentación basada en el progreso visible", "Venderle más", "No dejarle ver nada", "Cobrarle por hora"], c: 1, d: "inter", e: "Busca que el cliente vea progreso real y brinde feedback para refinar el sistema hasta que sea aceptable." },
+                    { q: "¿Qué caracteriza a la dimensión 'Tecnología' en RAD?", a: ["Las personas", "Herramientas que permiten velocidad", "El local físico", "El plan de marketing", "El presupuesto total"], c: 1, d: "inter", e: "Se refiere al uso de herramientas (como CASE o frameworks) que facilitan el desarrollo acelerado." },
+                    { q: "¿Cuál es el riesgo de 'nadar contra corriente' en Cascada?", a: ["Llegar rápido", "El esfuerzo por volver atrás puede ser fatal para el proyecto", "Ganar más dinero", "Mejorar el código", "Hacer ejercicio"], c: 1, d: "inter", e: "Intentar cambiar requisitos en etapas avanzadas de cascada requiere un esfuerzo que puede agotar los recursos del proyecto." },
+                    { q: "¿Qué es el 'paliativo' en el uso de COTS?", a: ["Medicina", "Sirve mientras se desarrolla el software propio", "Un error", "Software libre", "Un bug"], c: 1, d: "inter", e: "El software comercial puede usarse temporalmente para cubrir la necesidad mientras se construye la solución a medida." },
+                    { q: "¿Qué destaca la conclusión sobre la Ingeniería de Requerimientos?", a: ["Es opcional", "Guía la evolución y asegura calidad", "Solo sirve al inicio", "Es cara", "No usa QA"], c: 1, d: "inter", e: "La IR no solo define, sino que es el eje que asegura la calidad y guía el desarrollo durante todo el ciclo." },
+                    { q: "En el modelo Espiral, ¿qué sucede si los costos suben?", a: ["Los riesgos suben", "Los riesgos disminuyen", "Se cancela", "Se ignora", "Se duplica el tiempo"], c: 1, d: "hard", e: "Una característica clave del espiral es que a mayor inversión de tiempo/dinero, menor es la incertidumbre y el riesgo." },
+                    { q: "¿Por qué el modelo Code & Fix NO tiene cabida en un proyecto RAD profesional?", a: ["Porque es lento", "No ofrece gestión ni garantía de calidad", "Es muy caro", "Usa muchas herramientas", "Es muy complejo"], c: 1, d: "hard", e: "RAD profesional exige planificación y control; Code & Fix es solo codificación sin orden ni aseguramiento de calidad." },
+                    { q: "¿Cuál es el principal inconveniente del Prototipado Evolutivo?", a: ["Es feo", "Imposibilidad de conocer el plazo final al inicio", "Sin UI", "Demasiada gestión", "Mucha gente"], c: 1, d: "hard", e: "Es difícil predecir cuántas iteraciones tomará llegar a un producto que el cliente considere aceptable." },
+                    { q: "¿Qué diferencia clave hay entre Cascada con Subproyectos y Cascada Pura?", a: ["Ninguna", "Implementación paralela tras el diseño global", "Sin diseño", "Sin pruebas", "Solo 1 persona"], c: 1, d: "hard", e: "Permite que diferentes partes del sistema avancen en paralelo tras definir la arquitectura general." },
+                    { q: "¿Qué documento o estándar se cita como base para la IR (2015)?", a: ["ISO 9000", "The BABOK v3.0", "IEEE 830", "SWEBOK", "CMMI"], c: 1, d: "hard", e: "El material referencia explícitamente a IIBA BABOK v3.0 como uno de los estándares actuales para la disciplina." },
+                    { q: "¿Cómo se define la calidad según el responsable de producto en el ejemplo?", a: ["Código bonito", "Planificación y fecha de entrega predecible", "Sin bugs", "Muchos colores", "Bajo costo"], c: 1, d: "hard", e: "La calidad en este contexto se asocia con tener un proceso bajo control que permita cumplir con fechas predecibles." },
+                    { q: "¿Qué sucede en el modelo Sashimi si el solapamiento es excesivo?", a: ["Más velocidad", "Confusión en responsabilidades y riesgos de diseño", "Menos costo", "Mejor código", "Éxito seguro"], c: 1, d: "hard" , e: "Un solapamiento mal gestionado genera confusión sobre qué se ha terminado y qué falta diseñar realmente."},
+                    { q: "¿Qué requiere obligatoriamente la Entrega por Etapas?", a: ["Cero plan", "Planificación técnica y de gestión robusta", "Solo programadores", "Sin clientes", "Solo Linux"], c: 1, d: "hard", e: "Sin una planificación detallada de niveles técnicos y de gestión, el modelo de entrega incremental fallará." },
+                    { q: "¿Qué diferencia a la Entrega Evolutiva del Prototipado Evolutivo?", a: ["El nombre", "El énfasis en el núcleo del sistema sobre la interfaz", "El costo", "La velocidad", "El lenguaje"], c: 1, d: "hard", e: "La entrega evolutiva se enfoca en que el núcleo sea sólido desde el inicio, no solo en la apariencia visual." },
+                    { q: "¿Qué sucede con la funcionalidad ideal en el modelo COTS?", a: ["Se cumple 100%", "Se adapta a lo que las herramientas soportan", "Se ignora", "Se duplica", "Es gratis"], c: 1, d: "hard", e: "A menudo se debe sacrificar la 'funcionalidad ideal' para ajustarse a lo que la herramienta comercial permite hacer." },
+                    { q: "¿Por qué el modelo Cascada Pura funciona bien con personal inexperto?", a: ["Es divertido", "Proceso altamente estructurado y predecible", "No usa PC", "Es rápido", "No hay jefes"], c: 1, d: "hard", e: "La estructura rígida y los pasos predefinidos guían al personal que no sabe cómo organizar un desarrollo complejo." },
+                    { q: "¿Qué es el 'Análisis de Riesgos' (AR) en el modelo Espiral?", a: ["Jugar poker", "Identificar y resolver incertidumbres en cada iteración", "Contar dinero", "Borrar código", "Hacer tests"], c: 1, d: "hard", e: "Es la actividad central que busca mitigar los problemas antes de pasar al desarrollo de cada miniproyecto." },
+                    { q: "¿Qué vincula a QA con los casos de prueba según la PPT?", a: ["El azar", "Los requerimientos (como base de verificación)", "El manual", "El programador", "La fecha"], c: 1, d: "hard", e: "Los requerimientos son el documento contractual sobre el cual QA diseña qué y cómo se va a probar el sistema." },
+                    { q: "Si no hay buenos requisitos en QA, el producto será:", a: ["Barato", "Incompleto, with errores no detectados y defectuoso", "Perfecto", "Rápido", "Documentado"], c: 1, d: "hard", e: "La falta de requisitos claros impide que QA detecte desviaciones, resultando en un producto final de baja calidad." },
+                    { q: "¿Cuál es el impacto de un cambio de 'Tarjeta' a 'Yape' en gestión?", a: ["Ninguno", "Actualización de requisitos y evaluación de impacto", "Borrar todo", "Reiniciar servidor", "Pagar multa"], c: 1, d: "hard", e: "Implica que la gestión debe actualizar los documentos y analizar cómo este cambio afecta al resto del sistema." }
+                ]
+            },
+            2: {
+                title: "Gestión Formal de Requerimientos",
+                video: "../ppt2VIDEO.mp4", // Asumiendo que el video se llamará así
+                questions: [
+                    // FÁCILES
+                    { q: "¿Qué involucra la Gestión de Requerimientos en la fase de desarrollo?", a: ["Solo programar", "Recopilar, analizar, refinar y priorizar requerimientos", "Borrar el diseño", "Vender el sistema", "Comprar servidores"], c: 1, d: "easy", e: "La gestión involucra todo el ciclo de refinamiento y priorización para mantener los requisitos actualizados." },
+                    { q: "¿Qué asegura la actividad de Gestión de Requerimientos?", a: ["Bajo costo", "Requerimientos actualizados y relevantes", "Cero código", "Sin clientes", "Solo hardware"], c: 1, d: "easy", e: "Asegura que los requerimientos se mantengan vigentes a lo largo del ciclo de vida del proyecto." },
+                    { q: "¿Cuál es un beneficio clave de la gestión continua?", a: ["Más bugs", "Reduce errores y retrabajo", "Menos sueldo", "Sin reuniones", "Más hardware"], c: 1, d: "easy", e: "Gestionar continuamente permite detectar cambios a tiempo, reduciendo el trabajo repetitivo." },
+                    { q: "¿Qué es una Línea Base (Baseline)?", a: ["El primer boceto", "Versión aprobada de un conjunto de requerimientos", "Un bug", "El manual de usuario", "La base de datos"], c: 1, d: "easy", e: "Es la versión formalmente aprobada que sirve de referencia para todo el equipo." },
+                    { q: "¿Cómo se debe cambiar una Línea Base?", a: ["Hablando", "Mediante control formal", "Borrando el archivo", "Por correo rápido", "No se puede"], c: 1, d: "easy", e: "Cualquier modificación a una baseline requiere un proceso formal de control de cambios." },
+                    { q: "¿Qué permite el Control de Versiones?", a: ["Borrar todo", "Gestionar diferentes versiones y registrar su evolución", "Usar solo Linux", "Sin trazabilidad", "Bajar el sueldo"], c: 1, d: "easy", e: "El control de versiones registra la historia y evolución de cada requerimiento." },
+                    { q: "¿Qué facilita la Identificación de Requerimientos?", a: ["El diseño", "La trazabilidad y gestión única", "El marketing", "Las ventas", "El hardware"], c: 1, d: "easy", e: "Asignar un ID único (como REQ-001) es vital para rastrear el requerimiento en todo el sistema." },
+                    { q: "¿Cuál es un ejemplo de ID para un requerimiento no funcional?", a: ["FR-01", "NFR-01", "REQ-X", "BUG-01", "DOC-01"], c: 1, d: "easy", e: "La nomenclatura estándar suele usar NFR para Non-Functional Requirements." },
+                    { q: "¿Qué mantiene el Control de Configuración?", a: ["El servidor encendido", "La integridad del sistema", "El color del logo", "El precio", "La red local"], c: 1, d: "easy", e: "Asegura que todos los componentes (incluyendo requisitos) sean consistentes y confiables." },
+                    { q: "¿Cuál es el primer paso en el proceso de Control de Configuración?", a: ["Aprobar", "Solicitud de cambio", "Implementar", "Auditar", "Borrar"], c: 1, d: "easy", e: "Todo cambio formal inicia con una solicitud documentada." },
+                    { q: "¿Qué se evalúa después de una solicitud de cambio?", a: ["El clima", "El impacto técnico y en gestión", "El sueldo", "Las vacaciones", "El hardware"], c: 1, d: "easy", e: "La evaluación de impacto es crítica para decidir si el cambio es viable." },
+                    { q: "¿Qué herramienta es común para control de versiones según la PPT?", a: ["Word", "Git", "Paint", "Calculator", "Excel"], c: 1, d: "easy", e: "Git es la herramienta estándar citada para versionar tanto código como documentos." },
+                    { q: "¿Qué significa que la Línea Base sea 'Estable'?", a: ["Que no se mueve", "Que sirve como punto de referencia sólido", "Que es gratis", "Que es vieja", "Que no tiene texto"], c: 1, d: "easy", e: "La estabilidad permite que el equipo trabaje sobre una base común sin cambios arbitrarios." },
+                    { q: "¿Qué es el 'retrabajo'?", a: ["Trabajar doble", "Hacer de nuevo algo por fallas o cambios mal gestionados", "Vacaciones", "Bono", "Nuevo contrato"], c: 1, d: "easy", e: "La mala gestión obliga a repetir tareas, desperdiciando tiempo y presupuesto." },
+                    { q: "¿Cuál es el fin de auditar la configuración?", a: ["Cobrar multas", "Verificar que el sistema cumple con lo aprobado", "Cerrar el proyecto", "Vender", "Diseñar"], c: 1, d: "easy", e: "La auditoría asegura que la implementación real coincide con los requisitos aprobados." },
 
+                    // INTERMEDIAS
+                    { q: "¿Por qué es importante saber decir 'NO' en gestión?", a: ["Por maldad", "Para evitar el alcance descontrolado (scope creep)", "Por falta de tiempo", "Para ahorrar luz", "Por política"], c: 1, d: "inter", e: "Gestionar requerimientos implica filtrar peticiones que no alinean con el negocio o el presupuesto." },
+                    { q: "¿Qué sucede en una app bancaria si un requerimiento legal cambia?", a: ["Se ignora", "Se debe actualizar la gestión continuamente", "Se cierra la app", "No pasa nada", "Se borra el código"], c: 1, d: "inter", e: "Las regulaciones externas obligan a una gestión continua y adaptativa de los requerimientos." },
+                    { q: "¿Qué es la 'Gestión Continua'?", a: ["Trabajar sin parar", "Capturar, analizar, validar y monitorear cambios siempre", "Hacer tests", "Codificar", "Documentar al final"], c: 1, d: "inter", e: "No es una fase aislada, sino un ciclo constante durante todo el proyecto." },
+                    { q: "¿Cuándo se 'congela' normalmente una Línea Base?", a: ["Al final", "Antes de iniciar una fase crítica como desarrollo", "Nunca", "Al inicio del contrato", "En mantenimiento"], c: 1, d: "inter", e: "Congelar la baseline permite que los desarrolladores tengan objetivos claros sin cambios constantes." },
+                    { q: "¿Qué permite la recuperación de versiones anteriores?", a: ["El backup", "El Control de Versiones", "La base de datos", "El cliente", "El manual"], c: 1, d: "inter", e: "Si un cambio falla, el control de versiones permite regresar al estado anterior estable." },
+                    { q: "¿Cuál es el objetivo de comparar versiones?", a: ["Ver quién trabaja más", "Identificar exactamente qué cambió y por qué", "Borrar el historial", "Vender el software", "Diseñar"], c: 1, d: "inter", e: "La comparación (diff) es vital para entender la evolución del sistema y sus impactos." },
+                    { q: "¿Qué relación tiene la Línea Base con el Control de Cambios?", a: ["Ninguna", "La baseline es el punto de partida del control formal", "Son lo mismo", "La baseline borra cambios", "El control no usa baseline"], c: 1, d: "inter", e: "Sin una línea base definida, no hay un punto de referencia para controlar qué ha cambiado." },
+                    { q: "¿Qué es la 'Identificación Única'?", a: ["Poner nombres", "Asignar IDs únicos e irrepetibles a cada requisito", "Usar colores", "Firmar", "Usar fotos"], c: 1, d: "inter", e: "Evita la duplicidad y facilita la trazabilidad en documentos extensos." },
+                    { q: "¿Por qué se deben evitar duplicidades en IDs?", a: ["Por estética", "Para evitar confusión en la trazabilidad y pruebas", "Por espacio en disco", "Por el cliente", "Por velocidad"], c: 1, d: "inter", e: "IDs duplicados rompen el vínculo entre requerimientos, diseño y casos de prueba." },
+                    { q: "¿Qué incluye el Control de Configuración además de los cambios?", a: ["Salarios", "Identificación, control y auditoría", "Ventas", "Marketing", "Mantenimiento físico"], c: 1, d: "inter", e: "Es un proceso holístico de integridad del producto." },
+                    { q: "¿Qué se busca en la 'Aprobación o Rechazo' de un cambio?", a: ["Pelear", "Decisión formal del comité tras evaluar el impacto", "Firmar todo", "Ignorar al cliente", "Cobrar más"], c: 1, d: "inter", e: "La decisión debe ser técnica y de gestión, no arbitraria." },
+                    { q: "¿Cuál es el beneficio de la 'Alineación con el negocio'?", a: ["Más dinero", "Asegura que el software resuelva necesidades reales", "Cero bugs", "Rapidez", "Uso de IA"], c: 1, d: "inter", e: "La gestión de requerimientos garantiza que no se construya algo inútil para la empresa." },
+                    { q: "¿Qué facilita la adaptación al cambio?", a: ["La suerte", "Una gestión de requerimientos robusta y flexible", "No documentar", "Saltar procesos", "Solo usar Scrum"], c: 1, d: "inter", e: "Tener control permite cambiar de rumbo sin destruir la integridad del proyecto." },
+                    { q: "¿Qué significa 'Registrar la evolución'?", a: ["Hacer fotos", "Tener historial de quién, cuándo y por qué cambió algo", "Borrar logs", "Vender versiones", "Actualizar Word"], c: 1, d: "inter", e: "La historia del requerimiento ayuda a entender decisiones pasadas." },
+                    { q: "¿Qué caracteriza a la herramienta Jira en requerimientos?", a: ["Es para dibujo", "Gestión de tareas, estados y flujos de requisitos", "Solo código", "Es un driver", "Es una base de datos"], c: 1, d: "inter", e: "Jira permite rastrear el estado actual (Abierto, En proceso, Cerrado) de cada requerimiento." },
+                    { q: "¿Por qué el Control de Versiones es vital en equipos grandes?", a: ["Por control", "Evita que unos pisen el trabajo de otros", "Para ver el sueldo", "Para ahorrar espacio", "Por el jefe"], c: 1, d: "inter", e: "Asegura la consistencia cuando muchas personas modifican el mismo set de requisitos." },
+                    { q: "¿Qué es un 'Punto de Control'?", a: ["Un semáforo", "Momento en que se valida y aprueba una Línea Base", "Fin de mes", "La oficina", "Un servidor"], c: 1, d: "inter", e: "Permite avanzar a la siguiente fase con la seguridad de que lo anterior está firme." },
+                    { q: "¿Qué significa 'Integridad del Sistema'?", a: ["Que no se rompa", "Que todas las partes (requisitos, código, docs) sean consistentes", "Que sea legal", "Que sea barato", "Que sea rápido"], c: 1, d: "inter", e: "Evita discrepancias entre lo que se pidió y lo que se construyó." },
+                    { q: "¿Qué aporta Pressman a la Ingeniería de Requerimientos?", a: ["Nada", "Enfoque práctico y estructurado del proceso", "Solo código", "Solo hardware", "Ventas"], c: 1, d: "inter", e: "Pressman es un pilar bibliográfico en la estructuración de procesos de software citados en la UNI." },
+                    { q: "¿Cuál es la función de la nomenclatura estándar?", a: ["Estética", "Facilitar el entendimiento común del equipo", "Cifrado", "Ocultar info", "Rapidez"], c: 1, d: "inter", e: "Permite que cualquier miembro sepa de inmediato si un requisito es funcional o no." },
+
+                    // DIFÍCILES
+                    { q: "¿Cómo se relacionan Identificación y Trazabilidad?", a: ["No se relacionan", "El ID único es la clave para mapear el origen y destino", "El ID borra la trazabilidad", "La trazabilidad no usa IDs", "Son opuestos"], c: 1, d: "hard", e: "Sin identificadores únicos, es matemáticamente imposible mantener una matriz de trazabilidad coherente." },
+                    { q: "¿Cuál es el peligro de saltarse la 'Evaluación de Impacto'?", a: ["Ninguno", "Efectos secundarios inesperados y fallas en producción", "Ahorrar tiempo", "Mejor código", "Más dinero"], c: 1, d: "hard", e: "Un cambio 'pequeño' sin evaluar puede romper módulos críticos del sistema." },
+                    { q: "¿Qué implica auditar una línea base?", a: ["Limpiar archivos", "Verificar formalmente la completitud y veracidad", "Borrarla", "Subirla a internet", "Firmar el pago"], c: 1, d: "hard", e: "La auditoría formal garantiza que el artefacto (documento/modelo) es digno de ser una baseline." },
+                    { q: "¿Qué significa que el Control de Configuración 'gestione cambios'?", a: ["Aceptarlos todos", "Filtro formal para mantener la estabilidad del proyecto", "Ignorarlos", "Borrarlos", "Hacerlos rápido"], c: 1, d: "hard", e: "Busca que solo los cambios validados y necesarios afecten el flujo de trabajo." },
+                    { q: "¿Cómo interactúan Versiones y Baseline?", a: ["Son lo mismo", "La baseline es una versión específica 'congelada'", "No se tocan", "Las versiones borran la baseline", "La baseline no se versiona"], c: 1, d: "hard", e: "Podemos tener muchas versiones, pero solo una será la Línea Base actual aprobada." },
+                    { q: "¿Qué papel juega el BABOK en este módulo?", a: ["Es un lenguaje", "Estándar de análisis de negocio para gestión de req.", "Es un framework de UI", "Es hardware", "Es un test"], c: 1, d: "hard", e: "Proporciona las mejores prácticas mundiales para la gestión del valor y los requisitos." },
+                    { q: "¿Qué es la 'Implementación' en control de cambios?", a: ["Vender", "Ejecutar el cambio aprobado en el código y documentos", "Planear", "Auditar", "Diseñar"], c: 1, d: "hard", e: "Es la fase final donde el cambio se hace realidad tras pasar todos los filtros." },
+                    { q: "¿Por qué un cambio mal gestionado provoca 'pagos duplicados' en el ejemplo?", a: ["Por suerte", "Inconsistencia en la lógica de requerimientos y código", "Por falta de dinero", "Por el banco", "Por el cliente"], c: 1, d: "hard", e: "Si el requisito de pago cambia y no se sincroniza con el control de configuración, ocurren fallas lógicas fatales." },
+                    { q: "¿Qué significa 'Asegurar consistencia'?", a: ["Hacerlo igual", "Que el requerimiento coincida con el diseño y las pruebas", "Bajo precio", "Alta velocidad", "Uso de Git"], c: 1, d: "hard", e: "La consistencia horizontal y vertical es el fin último de la gestión formal." },
+                    { q: "¿Cuál es la diferencia entre Captura y Gestión?", a: ["Son iguales", "Captura es obtener; Gestión es mantener y controlar", "Captura es código", "Gestión es hardware", "Captura es el final"], c: 1, d: "hard", e: "La gestión es el proceso longitudinal que sobrevive a la captura inicial." },
+                    { q: "Si REQ-010 cambia y genera v2.0, ¿qué debe pasar con la Baseline?", a: ["Nada", "Se debe evaluar si la v2.0 reemplaza a la v1.0 en la baseline", "Se borra la baseline", "Se cierra el proyecto", "Se ignora el cambio"], c: 1, d: "hard", e: "La actualización de la línea base es un acto formal de decisión del comité." },
+                    { q: "¿Qué aporta Sommerville a la Identificación Única?", a: ["Nada", "Estructura jerárquica y coherencia en la documentación", "Código", "Hardware", "Diseño gráfico"], c: 1, d: "hard", e: "Es otro referente académico que enfatiza la necesidad de una estructura lógica en los identificadores." },
+                    { q: "¿Qué riesgo se mitiga al 'monitorear cambios'?", a: ["El cansancio", "La desviación del objetivo original del proyecto", "El costo de luz", "El hardware", "El testing"], c: 1, d: "hard", e: "Evita que el proyecto termine construyendo algo que el cliente ya no necesita." },
+                    { q: "¿Qué implica una 'Nomenclatura Jerárquica'?", a: ["Nombres largos", "Estructura tipo Req -> Sub-Req con IDs vinculados", "Sin nombres", "IDs aleatorios", "Fotos"], c: 1, d: "hard", e: "Facilita ver de qué requerimiento padre depende una funcionalidad específica." },
+                    { q: "El Control de Configuración según TOGAF se enfoca en:", a: ["Solo IT", "Arquitectura empresarial y coherencia de requerimientos", "Ventas", "Marketing", "Soporte"], c: 1, d: "hard", e: "TOGAF busca que los requerimientos estén alineados con la arquitectura global de la empresa." }
+                ]
+            }
+        };
+
+        let currentModule = 1;
         let curr = 0, goods = 0, bads = 0, answered = false, dark = false;
 
         document.getElementById('theme-toggle').onclick = () => {
@@ -298,17 +360,26 @@
             document.getElementById('stats-bar').style.display = 'none';
             document.getElementById('pb-wrap').style.display = 'none';
             document.getElementById('main-card').style.maxWidth = '650px';
+            if (document.getElementById('ppt-video')) document.getElementById('ppt-video').pause();
         }
 
         function openModule(n) {
-            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
-            if (n === 1) {
-                document.getElementById('video-view').style.display = 'flex';
-                document.getElementById('main-card').style.maxWidth = '750px';
-                document.getElementById('module-title-view').innerText = `MODULO ${n}`;
-            } else {
+            if (!moduleData[n]) {
+                document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
                 document.getElementById('soon-view').style.display = 'flex';
+                return;
             }
+            currentModule = n;
+            const data = moduleData[n];
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            document.getElementById('video-view').style.display = 'flex';
+            document.getElementById('main-card').style.maxWidth = '750px';
+            document.getElementById('module-title-view').innerText = `MODULO ${n}`;
+            document.getElementById('module-desc').innerText = data.title;
+            document.getElementById('video-src').src = data.video;
+            document.getElementById('ppt-video').load();
+            
+            document.getElementById('back-to-video').onclick = () => openModule(n);
         }
 
         function startQuiz() {
@@ -323,12 +394,14 @@
         }
 
         function render() {
-            answered = false; const q = questions[curr];
+            answered = false; 
+            const qSet = moduleData[currentModule].questions;
+            const q = qSet[curr];
             document.getElementById('next-btn').style.visibility = 'hidden';
             document.getElementById('reason-box').style.display = 'none';
-            document.getElementById('q-counter').innerText = `${curr + 1} de ${questions.length}`;
+            document.getElementById('q-counter').innerText = `${curr + 1} de ${qSet.length}`;
             document.getElementById('q-text').innerText = q.q;
-            document.getElementById('progress-fill').style.width = (curr / questions.length * 100) + '%';
+            document.getElementById('progress-fill').style.width = (curr / qSet.length * 100) + '%';
             document.getElementById('diff-label').innerText = q.d.toUpperCase();
             
             const box = document.getElementById('options-box'); box.innerHTML = '';
@@ -348,16 +421,18 @@
         }
 
         function updateStats() {
+            const qSet = moduleData[currentModule].questions;
             document.getElementById('stat-correct').innerText = goods;
             document.getElementById('stat-wrong').innerText = bads;
             document.getElementById('stat-pct').innerText = Math.round(goods / (goods + bads || 1) * 100) + '%';
         }
 
         function nextStep() {
-            curr++; if (curr < questions.length) render(); else {
+            const qSet = moduleData[currentModule].questions;
+            curr++; if (curr < qSet.length) render(); else {
                 document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
                 document.getElementById('result-view').style.display = 'flex';
-                document.getElementById('final-pct').innerText = Math.round(goods / questions.length * 100) + '%';
+                document.getElementById('final-pct').innerText = Math.round(goods / qSet.length * 100) + '%';
             }
         }
     </script>

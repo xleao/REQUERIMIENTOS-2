@@ -1,0 +1,259 @@
+--- PAGINA 1 ---
+FIIS UNI
+FIIS UNI
+Escuela Profesional de Ingeniería de Software
+Ingeniería de Requerimientos II
+Gestión Formal de 
+ Requerimientos
+Alfredo Ramos
+--- PAGINA 2 ---
+FIIS UNI
+UNI
+C
+ontenido de la Sesión
+• La importancia de Gestión de 
+Requerimientos.
+• Línea Base
+• Control de Versiones
+• Identificación de Requerimientos
+• Control de Configuración
+--- PAGINA 3 ---
+FIIS UNI
+UNI
+DESARROLLO DEL  TEMA
+
+--- PAGINA 4 ---
+FIIS UNI
+UNI
+La importancia de Gestión 
+de Requerimientos
+--- PAGINA 5 ---
+FIIS UNI
+UNI
+Gestión de los Requerimientos
+Involucra la recopilación, análisis,
+refinamiento y priorización de todos los
+productos o requerimientos en la fase de
+desarrollo. Esta actividad asegura que los
+requerimientos se mantengan actualizados y
+relevantes a lo largo del ciclo de vida del
+proyecto.
+
+--- PAGINA 6 ---
+FIIS UNI
+UNI
+La importancia de 
+Gestión de 
+Requerimientos
+• La gestión de requerimientos es un proceso clave en
+el desarrollo de software.
+• Permite controlar cambios y asegurar consistencia.
+• Es especialmente importante en entornos ágiles y
+proyectos complejos.
+Ejemplo: Un sistema bancario debe adaptarse
+constantemente a nuevas regulaciones → los
+requerimientos cambian continuamente.
+--- PAGINA 7 ---
+FIIS UNI
+UNI
+Gestión de Requerimientos: 
+El arte de saber 
+decir "NO" y otros TIPS
+https://www .youtube.com/watch?v=r-vnJicZ-jE&t=1415s
+
+--- PAGINA 8 ---
+FIIS UNI
+UNI
+Gestión Continua de Requerimientos
+¿Qué es la Gestión Continua de Requerimientos?
+• Proceso de: 
+• Capturar 
+• Analizar 
+• Validar 
+• Monitorear cambios en Requerimientos 
+• Se realiza durante todo el ciclo de vida del proyecto. 
+Ejemplo:
+En una app de delivery, se agrega el Requerimiento “seguimiento 
+en tiempo real” después del lanzamiento inicial.
+--- PAGINA 9 ---
+FIIS UNI
+UNI
+Beneficios de 
+la
+ Gestión continua de 
+Requerimientos
+Beneficios
+Reduce errores y retrabajo 
+•Mejora la trazabilidad 
+•Asegura alineación con el negocio 
+•Facilita adaptación al cambio 
+Ejemplo:
+Un cambio mal gestionado puede provocar fallas en 
+producción (ej. pagos duplicados).
+--- PAGINA 10 ---
+FIIS UNI
+UNI
+Línea Base (Baseline)
+--- PAGINA 11 ---
+FIIS UNI
+UNI
+Línea Base (Baseline)
+Línea Base 
+•Versión aprobada de un conjunto de Requerimientos. 
+•Sirve como referencia para futuras modificaciones. 
+•Solo se puede cambiar mediante control formal. 
+Ejemplo:
+Versión 1.0 del documento de Requerimientos aprobada por 
+el cliente.
+--- PAGINA 12 ---
+FIIS UNI
+UNI
+Características de la Línea Base
+Características 
+•Estable 
+•Documentada 
+•Aprobada formalmente 
+•Controlada 
+Ejemplo:
+Una empresa congela los Requerimientos antes de iniciar la 
+fase de desarrollo
+--- PAGINA 13 ---
+FIIS UNI
+UNI
+Ejemplo de la Línea Base
+Ejemplo Práctico de Línea Base
+Sistema: Plataforma e-commerce
+•Requerimiento: “El sistema debe permitir pagos con 
+tarjeta” 
+•Estado: Aprobado → entra en línea base 
+Cambio posterior:
+Agregar “pagos con criptomonedas” → requiere proceso 
+formal.
+--- PAGINA 14 ---
+FIIS UNI
+UNI
+Control de Versiones
+--- PAGINA 15 ---
+FIIS UNI
+UNI
+Control de Versiones
+Objetivo del Control de Versiones
+•Permite gestionar diferentes versiones de 
+Requerimientos. 
+•Registra cambios y evolución. 
+•Facilita recuperación de versiones anteriores. 
+Ejemplo:
+Documento de Requerimientos v1.0, v1.1, v2.0
+--- PAGINA 16 ---
+FIIS UNI
+UNI
+Características del Control de Versiones
+Características
+•Historial de cambios 
+•Identificación única 
+•Comparación entre versiones 
+Ejemplo:
+v1.0 → login básico
+v2.0 → login con autenticación biométrica
+--- PAGINA 17 ---
+FIIS UNI
+UNI
+Herramientas
+del Control de Versiones
+Herramientas
+•Git 
+•Jira 
+•Azure DevOps
+Ejemplo:
+Uso de Git para versionar documentos de Requerimientos 
+en un repositorio.
+--- PAGINA 18 ---
+FIIS UNI
+UNI
+Identificación de 
+Requerimientos
+--- PAGINA 19 ---
+FIIS UNI
+UNI
+Identificación de Requerimientos
+Concepto de la Identificación de Requerimientos
+•Asignación de un identificador único a cada 
+Requerimiento
+Objetivo de la Identificación de Requerimientos
+•Facilita trazabilidad y gestión. 
+Ejemplo:
+REQ-001: Registro de usuario
+REQ-002: Inicio de sesión
+--- PAGINA 20 ---
+FIIS UNI
+UNI
+Buenas Prácticas de la
+Identificación de Requerimientos
+Buenas Prácticas
+•Uso de nomenclatura estándar 
+•Evitar duplicidad 
+•Mantener consistencia 
+Ejemplo:
+FR-01 (Functional Requirement)
+NFR-01 (Non-Functional Requirement)
+--- PAGINA 21 ---
+FIIS UNI
+UNI
+Control de Configuración
+--- PAGINA 22 ---
+FIIS UNI
+UNI
+Control de Configuración
+Definición de Control de Configuración
+•Proceso para gestionar cambios en Requerimientos. 
+•Mantiene integridad del sistema. 
+Incluye:
+•Identificación 
+•Control de cambios 
+•Auditoría
+--- PAGINA 23 ---
+FIIS UNI
+UNI
+Proceso del Control de Configuración
+Proceso
+1.Solicitud de cambio 
+2.Evaluación de impacto 
+3.Aprobación o rechazo 
+4.Implementación 
+Ejemplo:
+Cambio: agregar autenticación en dos pasos
+→ Se evalúa impacto en seguridad y tiempo.
+--- PAGINA 24 ---
+FIIS UNI
+UNI
+Proceso del Control de Configuración
+Ejemplo Completo
+Sistema: App bancaria
+Cambio solicitado:
+•Añadir reconocimiento facial
+Proceso:
+•Evaluación técnica ✔
+•Aprobación ✔
+•Implementación ✔
+--- PAGINA 25 ---
+FIIS UNI
+UNI
+Integración de Conceptos
+Relación entre Conceptos
+•Línea base → punto de control 
+•Control de versiones → evolución 
+•Identificación → trazabilidad 
+•Control de configuración → gestión de cambios 
+Ejemplo integrado:
+REQ-010 cambia → nueva versión → se evalúa →
+se actualiza línea base.
+--- PAGINA 26 ---
+FIIS UNI
+UNI
+• Pressman, R. S. (2021). Ingeniería de software. Un enfoque práctico (9.ª ed.).
+McGraw-Hill Interamericana de España S.L
+• Sommerville, I. (2015). Ingeniería del software (10.ª ed.). Pearson Educación.
+• The BABOK (2015)  IIBA® The new Release v3.0
+https://www.iiba.org/
+• The TOGAF (2022). THE OPEN GROUP® The new Release 10th Edition
+https://www.opengroup.org/togaf/10thedition
