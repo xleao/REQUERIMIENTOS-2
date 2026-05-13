@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PPT 1 • Pro Quiz con Retroalimentación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f2f2f7;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-color: #1d1d1f;
+            --accent-color: #0071e3;
+            --secondary-text: #86868b;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --correct-bg: #34c759;
+            --wrong-bg: #ff3b30;
+            --info-bg: rgba(0, 113, 227, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #000000;
+            --card-bg: rgba(28, 28, 30, 0.85);
+            --text-color: #f5f5f7;
+            --accent-color: #0a84ff;
+            --secondary-text: #a1a1a6;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --info-bg: rgba(10, 132, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); height: 100vh; width: 100vw; overflow: hidden; display: flex; flex-direction: column; transition: background-color 0.4s ease; }
+
+        header {
+            padding: 0.6rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .title-brand { font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+        .theme-btn { width: 36px; height: 20px; background: var(--border-color); border-radius: 10px; position: relative; cursor: pointer; }
+        .theme-btn::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: white; border-radius: 50%; transition: 0.3s; }
+        [data-theme="dark"] .theme-btn { background: var(--accent-color); }
+        [data-theme="dark"] .theme-btn::after { left: 18px; background: #1c1c1e; }
+
+        main { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 10px; position: relative; }
+
+        .container-card {
+            width: 100%;
+            max-width: 580px;
+            background: var(--card-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-height: 96vh;
+        }
+
+        .view { display: none; width: 100%; flex-direction: column; gap: 0.8rem; }
+
+        /* VIDEO */
+        .video-container { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px; overflow: hidden; }
+        video { width: 100%; height: 100%; }
+
+        /* DASHBOARD STATS */
+        .stats-dashboard { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .stat-item { background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 6px; text-align: center; }
+        .stat-val { font-weight: 800; font-size: 0.9rem; display: block; }
+        .stat-lab { font-size: 0.5rem; color: var(--secondary-text); text-transform: uppercase; font-weight: 700; }
+
+        .progress-bar-wrap { width: 100%; height: 3px; background: var(--border-color); border-radius: 2px; overflow: hidden; display: none; }
+        .progress-fill { height: 100%; background: var(--accent-color); width: 0%; transition: width 0.4s ease; }
+
+        .question-text { font-size: 1.15rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.4px; }
+        
+        .options-list { display: grid; gap: 6px; }
+        .option-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .option-item:hover { background: rgba(0, 113, 227, 0.05); border-color: var(--accent-color); }
+        .option-item.correct { background: var(--correct-bg) !important; color: white !important; border-color: var(--correct-bg); }
+        .option-item.wrong { background: var(--wrong-bg) !important; color: white !important; border-color: var(--wrong-bg); }
+
+        /* REASONING BOX */
+        .reason-box {
+            display: none;
+            background: var(--info-bg);
+            border: 1px solid var(--accent-color);
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            line-height: 1.3;
+            animation: fadeIn 0.4s ease;
+        }
+        .reason-title { font-weight: 800; color: var(--accent-color); margin-bottom: 2px; text-transform: uppercase; font-size: 0.65rem; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .action-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            align-self: center;
+        }
+
+        .footer-nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 0.6rem; border-top: 1px solid var(--border-color); }
+        #q-counter { font-size: 0.7rem; font-weight: 700; color: var(--secondary-text); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-brand">
+            <span style="background: var(--text-color); color: var(--bg-color); padding: 1px 6px; border-radius: 4px; font-size: 0.55rem;">MODULO 1</span>
+            Retroalimentación Técnica
+        </div>
+        <div class="theme-btn" id="theme-toggle"></div>
+    </header>
+
+    <main>
+        <div class="container-card" id="main-card">
+            
+            <div class="view" id="welcome-view" style="display: flex; text-align: center; gap: 1rem;">
+                <h1 style="font-size: 2rem; font-weight: 850;">Estudio con Razón</h1>
+                <p style="color: var(--secondary-text); font-size: 0.9rem;">Resuelve las 50 preguntas y conoce el porqué de cada respuesta correcta.</p>
+                <button class="action-btn" onclick="showVideo()">Ver Sesión</button>
+            </div>
+
+            <div class="view" id="video-view" style="gap: 0.6rem;">
+                <div class="video-container">
+                    <video id="ppt-video" controls><source src="../ppt1VIDEO.mp4" type="video/mp4"></video>
+                </div>
+                <button class="action-btn" onclick="startQuiz()">Iniciar Examen</button>
+            </div>
+
+            <div class="stats-dashboard" id="stats-bar">
+                <div class="stat-item"><span class="stat-val" id="stat-correct" style="color: var(--correct-bg)">0</span><span class="stat-lab">Aciertos</span></div>
+                <div class="stat-item"><span class="stat-val" id="stat-wrong" style="color: var(--wrong-bg)">0</span><span class="stat-lab">Errores</span></div>
+                <div class="stat-item"><span class="stat-val" id="stat-pct">0%</span><span class="stat-lab">Éxito</span></div>
+            </div>
+            <div class="progress-bar-wrap" id="pb-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+            <div class="view" id="quiz-view">
+                <div style="font-size: 0.55rem; font-weight: 800; color: var(--accent-color);" id="diff-label">DIFICULTAD</div>
+                <div class="question-text" id="q-text">Pregunta técnica</div>
+                
+                <div class="options-list" id="options-box"></div>
+
+                <div class="reason-box" id="reason-box">
+                    <div class="reason-title">RAZÓN TÉCNICA</div>
+                    <div id="reason-text">Explicación aquí.</div>
+                </div>
+
+                <div class="footer-nav">
+                    <span id="q-counter">1 de 50</span>
+                    <button class="action-btn" id="next-btn" style="visibility: hidden;" onclick="nextStep()">Siguiente</button>
+                </div>
+            </div>
+
+            <div class="view" id="result-view" style="text-align: center;">
+                <h1 style="font-size: 1.8rem;">¡Examen Finalizado!</h1>
+                <div style="font-size: 4rem; font-weight: 900; color: var(--accent-color);" id="final-pct">0%</div>
+                <button class="action-btn" onclick="location.reload()">Reiniciar</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            { q: "¿Cuál es la verdadera definición de RAD (Desarrollo Rápido)?", a: ["Usar herramientas CASE", "Desarrollar software a velocidad superior a la actual", "Programar sin documentación", "Hacer prototipos visuales", "Usar frameworks modernos"], c: 1, d: "easy", e: "La PPT define RAD netamente como la capacidad de desarrollar software a una velocidad superior a la alcanzada en el momento actual." },
+            { q: "¿Qué busca establecer un modelo de ciclo de vida?", a: ["El costo de las licencias", "Un orden en las actividades de desarrollo", "El número de programadores", "El lenguaje de programación", "La base de datos"], c: 1, d: "easy", e: "Su función principal es establecer un orden en que se especifican las diferentes actividades del desarrollo." },
+            { q: "¿Qué dimensión NO pertenece a las 4 del Desarrollo Rápido?", a: ["Personas", "Proceso", "Tecnología", "Producto", "Presupuesto"], c: 4, d: "easy", e: "Las 4 dimensiones oficiales citadas son: Personas, Producto, Proceso y Tecnología." },
+            { q: "¿Qué modelo se basa en un proceso ordenado de pasos secuenciales?", a: ["Espiral", "Cascada Pura", "Sashimi", "Code and Fix", "Scrum"], c: 1, d: "easy", e: "En el modelo en Cascada, el proceso avanza a través de un flujo ordenado y secuencial de pasos definidos." },
+            { q: "¿Qué caracteriza al modelo Codificar y Corregir (Code & Fix)?", a: ["Alta gestión", "Falta de planificación y documentación", "Uso de espirales", "Mucho testing", "Validación formal"], c: 1, d: "easy", e: "Este modelo no conlleva gestión, planificación ni control de calidad; se pasa directamente a la codificación pura." },
+            { q: "¿Cuál es la función principal de la Ingeniería de Requerimientos?", a: ["Arreglar código", "Definir lo que el sistema debe hacer", "Comprar hardware", "Gestionar redes", "Hacer marketing"], c: 1, d: "easy", e: "La IR define lo que se construye, guiando la evolución y asegurando la calidad del sistema." },
+            { q: "¿Cuál es el predecesor de todos los modelos de ciclo de vida?", a: ["Espiral", "Cascada", "V-Model", "Prototipado", "Kanban"], c: 1, d: "easy", e: "El modelo en Cascada es el predecesor de todos los modelos actuales y sirve de base para los más efectivos." },
+            { q: "¿En qué etapa es más barato localizar y corregir errores?", a: ["Pruebas", "Mantenimiento", "Primeras etapas (Análisis)", "Producción", "Cierre"], c: 2, d: "easy", e: "Detectar errores en las etapas iniciales (Análisis/Requerimientos) minimiza drásticamente los costos de corrección." },
+            { q: "¿Qué es COTS en el contexto de software?", a: ["Software a medida", "Software comercial existente", "Código libre", "Sistema de testing", "Manual de usuario"], c: 1, d: "easy", e: "COTS (Commercial Off-The-Shelf) se refiere al software comercial disponible de forma inmediata en el mercado." },
+            { q: "¿Qué significa la 'Elicitación' en requerimientos?", a: ["Borrar requisitos", "Obtener necesidades del cliente", "Escribir código", "Hacer backups", "Firmar el contrato"], c: 1, d: "easy", e: "Es la fase de obtención y descubrimiento de las necesidades y expectativas de los stakeholders." },
+            { q: "¿Qué busca la 'Validación' de requerimientos?", a: ["Verificar con stakeholders", "Instalar el sistema", "Comprar licencias", "Arreglar bugs", "Diseñar la UI"], c: 0, d: "easy", e: "Consiste en la verificación final de los requisitos con los stakeholders para asegurar que cumplen con sus necesidades." },
+            { q: "¿Qué relación tiene QA con los requerimientos?", a: ["Ninguna", "Los requisitos son la base de los casos de prueba", "QA borra requisitos", "QA solo mira el código", "QA es posterior al fin"], c: 1, d: "easy", e: "Los requisitos sirven para definir los casos de prueba y los criterios de aceptación que QA verificará." },
+            { q: "¿Cuál es el núcleo del Prototipado Evolutivo?", a: ["La base de datos", "La interface con el usuario", "El servidor", "La red local", "El manual impreso"], c: 1, d: "easy", e: "Se enfoca inicialmente en los aspectos más visibles del sistema, principalmente la interfaz de usuario." },
+            { q: "¿Qué se planifica en la 'Planificación del Ciclo de Vida'?", a: ["El salario", "El orden y relación de actividades", "Las marcas de PCs", "El color del logo", "Las vacaciones"], c: 1, d: "easy", e: "Determina cómo se estructuran y en qué orden se ejecutan las actividades del proyecto." },
+            { q: "¿Qué significa que el modelo Cascada Pura no es flexible?", a: ["Que es barato", "Dificultad para volver atrás o cambiar requisitos", "Que usa poco personal", "Que es solo para Linux", "Que no usa internet"], c: 1, d: "easy", e: "Su mayor problema es no permitir flexibilidad ante cambios; la vuelta atrás es muy riesgosa y costosa." },
+            { q: "¿Cuál es la ventaja fundamental del modelo Espiral?", a: ["Costo cero", "Orientación a riesgos", "No usa análisis", "Sin prototipos", "Rapidez máxima"], c: 1, d: "inter", e: "Es un modelo orientado a riesgos que divide el proyecto en miniproyectos para controlar incertidumbres." },
+            { q: "¿Qué caracteriza al modelo Sashimi?", a: ["Fases estrictas", "Fases solapadas entre sí", "Sin diseño", "Solo codificación", "Fases inversas"], c: 1, d: "inter", e: "Procede del desarrollo de hardware japonés y se basa en que las fases de desarrollo se solapan para ganar velocidad." },
+            { q: "¿Cuál es el principal riesgo del modelo Code and Fix?", a: ["Mucha gestión", "No ofrece garantía y es peligroso para proyectos grandes", "Es muy documentado", "Usa muchos estándares", "Demasiado testing"], c: 1, d: "inter", e: "Al carecer de gestión, no garantiza la calidad ni el cumplimiento de objetivos en proyectos de mediana/gran escala." },
+            { q: "¿Qué permite la Entrega por Etapas?", a: ["Cambiar todo", "Proporcionar funcionalidad útil antes del 100%", "No planificar", "Saltar el análisis", "Usar solo C++"], c: 1, d: "inter", e: "Permite entregar subproductos con funcionalidad tangible al cliente antes de finalizar todo el proyecto." },
+            { q: "¿En qué se diferencia el Prototipado Evolutivo de la Entrega Evolutiva?", a: ["Son iguales", "La entrega evolutiva enfatiza el núcleo del sistema", "El prototipado es más lento", "La entrega no usa feedback", "El prototipado no usa UI"], c: 1, d: "inter", e: "Mientras el prototipado se centra en la UI, la entrega evolutiva pone énfasis en el núcleo funcional del sistema." },
+            { q: "¿Qué permite el modelo Cascada con Subproyectos?", a: ["Un solo flujo", "Varios flujos de implementación paralelos", "No hacer diseño", "Sin requerimientos", "Costo fijo"], c: 1, d: "inter", e: "Permite iniciar el diseño detallado e implementación de módulos claros sin esperar a terminar todo el diseño global." },
+            { q: "¿Qué es un preámbulo de reducción de riesgos?", a: ["Un seguro", "Introducir un espiral de análisis antes de etapas críticas", "Borrar el plan", "Ignorar al cliente", "Hacer solo código"], c: 1, d: "inter", e: "Es una técnica para mejorar la seguridad del desarrollo introduciendo fases de análisis previas en etapas inciertas." },
+            { q: "¿Qué busca la Gestión de Requerimientos?", a: ["Borrar requisitos", "Controlar cambios y mantener trazabilidad", "Programar más rápido", "Hacer la base de datos", "Vender el software"], c: 1, d: "inter", e: "Su fin es mantener los requisitos actualizados, consistentes y con trazabilidad durante todo el ciclo de vida." },
+            { q: "¿Qué sucede en el modelo Diseño por Planificación si se agota el tiempo?", a: ["Se pide prórroga", "Se entrega lo completado por prioridad", "Se cancela", "Se reinicia", "Se despide al equipo"], c: 1, d: "inter", e: "El sistema prioriza las etapas; si el plazo se agota, se entrega lo que se llegó a completar según su importancia." },
+            { q: "¿Por qué el tiempo de desarrollo a veces 'ciega' a los responsables?", a: ["Por eficiencia", "Ignoran consideraciones como calidad y mantenimiento", "Porque es divertido", "Por falta de dinero", "Por usar Python"], c: 1, d: "inter", e: "La urgencia por entregar hace que se pierda de vista la calidad, el rendimiento y la mantenibilidad futura." },
+            { q: "¿Qué afirma Roger Sherman sobre los proyectos de software?", a: ["Plan 100% vital", "Conseguir lo máximo en tiempo y recursos disponibles", "Cero errores", "Sin presupuesto", "Solo Java"], c: 1, d: "inter", e: "Microsoft sostiene que a menudo el objetivo es maximizar el valor dentro de los límites de tiempo y recursos." },
+            { q: "¿Qué desventaja tiene el modelo Espiral?", a: ["Es simple", "Es complicado y costoso", "No usa análisis", "Sin riesgos", "Muy rápido"], c: 1, d: "inter", e: "Su complejidad de gestión y el costo asociado lo hacen un modelo difícil de implementar correctamente." },
+            { q: "¿Qué modelo es el punto de partida de las Cascadas Modificadas?", a: ["Espiral", "Cascada Pura", "Code & Fix", "COTS", "Ágil"], c: 1, d: "inter", e: "Todas las cascadas modificadas son variantes que buscan corregir los inconvenientes de la Cascada Pura inicial." },
+            { q: "¿Qué implica la 'Trazabilidad' en requerimientos?", a: ["Borrar rastro", "Vínculo entre requisitos, diseño y pruebas", "Dibujar trazos", "Firmar documentos", "Mover archivos"], c: 1, d: "inter", e: "Es la capacidad de rastrear un requerimiento desde su origen hasta su implementación y pruebas correspondientes." },
+            { q: "¿Qué sucede si no hay una selección eficaz del modelo de ciclo de vida?", a: ["Éxito total", "Ineficiencia constante y trabajo repetitivo", "Menos costo", "Más velocidad", "Sin bugs"], c: 1, d: "inter", e: "Una mala elección genera retrabajo, lentitud, inconsistencia y frustración en el equipo de desarrollo." },
+            { q: "¿Qué busca el Prototipado Evolutivo respecto al cliente?", a: ["Alejarlo", "Realimentación basada en el progreso visible", "Venderle más", "No dejarle ver nada", "Cobrarle por hora"], c: 1, d: "inter", e: "Busca que el cliente vea progreso real y brinde feedback para refinar el sistema hasta que sea aceptable." },
+            { q: "¿Qué caracteriza a la dimensión 'Tecnología' en RAD?", a: ["Las personas", "Herramientas que permiten velocidad", "El local físico", "El plan de marketing", "El presupuesto total"], c: 1, d: "inter", e: "Se refiere al uso de herramientas (como CASE o frameworks) que facilitan el desarrollo acelerado." },
+            { q: "¿Cuál es el riesgo de 'nadar contra corriente' en Cascada?", a: ["Llegar rápido", "El esfuerzo por volver atrás puede ser fatal para el proyecto", "Ganar más dinero", "Mejorar el código", "Hacer ejercicio"], c: 1, d: "inter", e: "Intentar cambiar requisitos en etapas avanzadas de cascada requiere un esfuerzo que puede agotar los recursos del proyecto." },
+            { q: "¿Qué es el 'paliativo' en el uso de COTS?", a: ["Medicina", "Sirve mientras se desarrolla el software propio", "Un error", "Software libre", "Un bug"], c: 1, d: "inter", e: "El software comercial puede usarse temporalmente para cubrir la necesidad mientras se construye la solución a medida." },
+            { q: "¿Qué destaca la conclusión sobre la Ingeniería de Requerimientos?", a: ["Es opcional", "Guía la evolución y asegura calidad", "Solo sirve al inicio", "Es cara", "No usa QA"], c: 1, d: "inter", e: "La IR no solo define, sino que es el eje que asegura la calidad y guía el desarrollo durante todo el ciclo." },
+            { q: "En el modelo Espiral, ¿qué sucede si los costos suben?", a: ["Los riesgos suben", "Los riesgos disminuyen", "Se cancela", "Se ignora", "Se duplica el tiempo"], c: 1, d: "hard", e: "Una característica clave del espiral es que a mayor inversión de tiempo/dinero, menor es la incertidumbre y el riesgo." },
+            { q: "¿Por qué el modelo Code & Fix NO tiene cabida en un proyecto RAD profesional?", a: ["Porque es lento", "No ofrece gestión ni garantía de calidad", "Es muy caro", "Usa muchas herramientas", "Es muy complejo"], c: 1, d: "hard", e: "RAD profesional exige planificación y control; Code & Fix es solo codificación sin orden ni aseguramiento de calidad." },
+            { q: "¿Cuál es el principal inconveniente del Prototipado Evolutivo?", a: ["Es feo", "Imposibilidad de conocer el plazo final al inicio", "Sin UI", "Demasiada gestión", "Mucha gente"], c: 1, d: "hard", e: "Es difícil predecir cuántas iteraciones tomará llegar a un producto que el cliente considere aceptable." },
+            { q: "¿Qué diferencia clave hay entre Cascada con Subproyectos y Cascada Pura?", a: ["Ninguna", "Implementación paralela tras el diseño global", "Sin diseño", "Sin pruebas", "Solo 1 persona"], c: 1, d: "hard", e: "Permite que diferentes partes del sistema avancen en paralelo tras definir la arquitectura general." },
+            { q: "¿Qué documento o estándar se cita como base para la IR (2015)?", a: ["ISO 9000", "The BABOK v3.0", "IEEE 830", "SWEBOK", "CMMI"], c: 1, d: "hard", e: "El material referencia explícitamente a IIBA BABOK v3.0 como uno de los estándares actuales para la disciplina." },
+            { q: "¿Cómo se define la calidad según el responsable de producto en el ejemplo?", a: ["Código bonito", "Planificación y fecha de entrega predecible", "Sin bugs", "Muchos colores", "Bajo costo"], c: 1, d: "hard", e: "La calidad en este contexto se asocia con tener un proceso bajo control que permita cumplir con fechas predecibles." },
+            { q: "¿Qué sucede en el modelo Sashimi si el solapamiento es excesivo?", a: ["Más velocidad", "Confusión en responsabilidades y riesgos de diseño", "Menos costo", "Mejor código", "Éxito seguro"], c: 1, d: "hard" , e: "Un solapamiento mal gestionado genera confusión sobre qué se ha terminado y qué falta diseñar realmente."},
+            { q: "¿Qué requiere obligatoriamente la Entrega por Etapas?", a: ["Cero plan", "Planificación técnica y de gestión robusta", "Solo programadores", "Sin clientes", "Solo Linux"], c: 1, d: "hard", e: "Sin una planificación detallada de niveles técnicos y de gestión, el modelo de entrega incremental fallará." },
+            { q: "¿Qué diferencia a la Entrega Evolutiva del Prototipado Evolutivo?", a: ["El nombre", "El énfasis en el núcleo del sistema sobre la interfaz", "El costo", "La velocidad", "El lenguaje"], c: 1, d: "hard", e: "La entrega evolutiva se enfoca en que el núcleo sea sólido desde el inicio, no solo en la apariencia visual." },
+            { q: "¿Qué sucede con la funcionalidad ideal en el modelo COTS?", a: ["Se cumple 100%", "Se adapta a lo que las herramientas soportan", "Se ignora", "Se duplica", "Es gratis"], c: 1, d: "hard", e: "A menudo se debe sacrificar la 'funcionalidad ideal' para ajustarse a lo que la herramienta comercial permite hacer." },
+            { q: "¿Por qué el modelo Cascada Pura funciona bien con personal inexperto?", a: ["Es divertido", "Proceso altamente estructurado y predecible", "No usa PC", "Es rápido", "No hay jefes"], c: 1, d: "hard", e: "La estructura rígida y los pasos predefinidos guían al personal que no sabe cómo organizar un desarrollo complejo." },
+            { q: "¿Qué es el 'Análisis de Riesgos' (AR) en el modelo Espiral?", a: ["Jugar poker", "Identificar y resolver incertidumbres en cada iteración", "Contar dinero", "Borrar código", "Hacer tests"], c: 1, d: "hard", e: "Es la actividad central que busca mitigar los problemas antes de pasar al desarrollo de cada miniproyecto." },
+            { q: "¿Qué vincula a QA con los casos de prueba según la PPT?", a: ["El azar", "Los requerimientos (como base de verificación)", "El manual", "El programador", "La fecha"], c: 1, d: "hard", e: "Los requerimientos son el documento contractual sobre el cual QA diseña qué y cómo se va a probar el sistema." },
+            { q: "Si no hay buenos requisitos en QA, el producto será:", a: ["Barato", "Incompleto, con errores no detectados y defectuoso", "Perfecto", "Rápido", "Documentado"], c: 1, d: "hard", e: "La falta de requisitos claros impide que QA detecte desviaciones, resultando en un producto final de baja calidad." },
+            { q: "¿Cuál es el impacto de un cambio de 'Tarjeta' a 'Yape' en gestión?", a: ["Ninguno", "Actualización de requisitos y evaluación de impacto", "Borrar todo", "Reiniciar servidor", "Pagar multa"], c: 1, d: "hard", e: "Implica que la gestión debe actualizar los documentos y analizar cómo este cambio afecta al resto del sistema." }
+        ];
+
+        let curr = 0, goods = 0, bads = 0, answered = false, dark = false;
+
+        document.getElementById('theme-toggle').onclick = () => {
+            dark = !dark; document.body.setAttribute('data-theme', dark ? 'dark' : 'light');
+        };
+
+        function showVideo() {
+            document.getElementById('welcome-view').style.display = 'none';
+            document.getElementById('video-view').style.display = 'flex';
+        }
+
+        function startQuiz() {
+            document.getElementById('ppt-video').pause();
+            document.getElementById('video-view').style.display = 'none';
+            document.getElementById('stats-bar').style.display = 'grid';
+            document.getElementById('pb-wrap').style.display = 'block';
+            document.getElementById('quiz-view').style.display = 'flex';
+            render();
+        }
+
+        function render() {
+            answered = false; const q = questions[curr];
+            document.getElementById('next-btn').style.visibility = 'hidden';
+            document.getElementById('reason-box').style.display = 'none';
+            document.getElementById('q-counter').innerText = `${curr + 1} de ${questions.length}`;
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('progress-fill').style.width = (curr / questions.length * 100) + '%';
+            document.getElementById('diff-label').innerText = q.d.toUpperCase();
+            
+            const box = document.getElementById('options-box'); box.innerHTML = '';
+            q.a.forEach((t, i) => {
+                const d = document.createElement('div'); d.className = 'option-item'; d.innerText = t;
+                d.onclick = () => {
+                    if (answered) return; answered = true;
+                    if (i === q.c) { d.classList.add('correct'); goods++; }
+                    else { d.classList.add('wrong'); document.querySelectorAll('.option-item')[q.c].classList.add('correct'); bads++; }
+                    
+                    // Show reasoning
+                    document.getElementById('reason-text').innerText = q.e;
+                    document.getElementById('reason-box').style.display = 'block';
+                    
+                    document.getElementById('stat-correct').innerText = goods;
+                    document.getElementById('stat-wrong').innerText = bads;
+                    document.getElementById('stat-pct').innerText = Math.round(goods / (goods + bads || 1) * 100) + '%';
+                    document.getElementById('next-btn').style.visibility = 'visible';
+                };
+                box.appendChild(d);
+            });
+        }
+
+        function nextStep() {
+            curr++; if (curr < questions.length) render(); else {
+                document.getElementById('quiz-view').style.display = 'none';
+                document.getElementById('stats-bar').style.display = 'none';
+                document.getElementById('pb-wrap').style.display = 'none';
+                document.getElementById('result-view').style.display = 'flex';
+                document.getElementById('final-pct').innerText = Math.round(goods / questions.length * 100) + '%';
+            }
+        }
+    </script>
+</body>
+</html>
